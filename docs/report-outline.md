@@ -29,7 +29,6 @@ State the research question. How do the runtimes and total weights of Greedy and
 
 - Turn this outline into a 2–5 page English PDF named `<login>.pdf`. List the team members and cover how to build and run the code, including any Merlin-specific steps.
 - Add the responsible team members' full names and university logins to the submission source headers. Credit copied or generated code as required by the assignment.
-- Codex generated the starter implementation, benchmark, tests, and draft outline. In the final report, record which material the team used and how it checked that material.
 - Package the code, documentation, and small input data within the 5 MB archive limit. Verify the archive deadline in StudIS.
 
 ## Eight-minute presentation

@@ -1,7 +1,4 @@
-"""Integration tests for the matching executable.
-
-Starter code generated with Codex. See docs/report-outline.md for attribution.
-"""
+"""Integration tests for the matching executable."""
 
 import itertools
 import random

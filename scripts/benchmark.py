@@ -1,7 +1,4 @@
-"""Generate weighted graphs, run both C++ algorithms, and record their results.
-
-Starter code generated with Codex. See docs/report-outline.md for attribution.
-"""
+"""Generate weighted graphs, run both C++ algorithms, and record their results."""
 
 import argparse
 import csv

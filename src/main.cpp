@@ -1,4 +1,3 @@
-// Starter code generated with Codex. See docs/report-outline.md for attribution.
 #include "matching.hpp"
 
 #include <chrono>

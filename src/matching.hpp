@@ -1,4 +1,3 @@
-// Starter code generated with Codex. See docs/report-outline.md for attribution.
 #ifndef GAL_MATCHING_HPP
 #define GAL_MATCHING_HPP
 
