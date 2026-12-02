@@ -1,3 +1,4 @@
+// Authors: João Cruz e Tiago Santos.
 #ifndef GAL_MATCHING_HPP
 #define GAL_MATCHING_HPP
 

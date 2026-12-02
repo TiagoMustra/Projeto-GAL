@@ -1,3 +1,4 @@
+# Authors: João Cruz e Tiago Santos.
 """Integration tests for the matching executable."""
 
 import itertools

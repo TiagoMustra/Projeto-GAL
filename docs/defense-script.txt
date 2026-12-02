@@ -1,0 +1,121 @@
+GALe Topic 10 - speaking notes and rehearsal plan
+João Cruz (xcruzjo00), Tiago Santos (xsanto00)
+
+SLIDE 1 - 20 seconds
+We compare two approximation algorithms for maximum-weight matching in
+undirected graphs: Greedy and Path Growing. We ask how the runtime and weight
+of the returned matching change with the graph size, density and weight
+distribution. We use the same inputs for both algorithms.
+
+SLIDE 2 - 60 seconds
+A matching is a set of edges that share no endpoints. We maximise the sum of
+weights, and we allow vertices to remain unmatched. The graph can contain odd
+cycles, so our problem is not restricted to bipartite graphs.
+On this path, the edge weights are four, seven and four. Greedy takes the
+heaviest edge, seven. It then rejects both outer edges because their endpoints
+are occupied. The optimum instead takes the two outer edges, for eight.
+Path Growing follows the path and alternates the edges between two candidates.
+The first candidate gets four plus four, and the second gets seven. It returns
+the heavier candidate. This example shows how the algorithms can differ.
+
+SLIDE 3 - 70 seconds
+Greedy sorts edge IDs by decreasing weight and accepts an edge when both
+endpoints are free. The used array enforces the matching constraint. Sorting
+costs m log m, and initialising the vertices costs n.
+Path Growing builds adjacency lists. At the current vertex it chooses the
+heaviest edge to an unprocessed neighbour, alternates between two candidates,
+and moves to that neighbour. A removed flag prevents returning to a processed
+vertex. Each adjacency list is scanned once, so the total work is n plus m,
+even though the code contains nested loops.
+Both algorithms guarantee at least half the optimal weight. The same guarantee
+makes them useful to compare: one pays for global sorting and the other makes
+local path decisions. Exact Blossom algorithms and stronger approximations
+exist, but implementing them would change the scope of this comparison.
+
+SLIDE 4 - 55 seconds
+Our study contains 310 seeded graphs. One hundred examine scaling, from 128 to
+2048 vertices. We use two fixed densities and two regimes with a number of
+edges proportional to the number of vertices. The other 210 graphs have at
+most 18 vertices, allowing us to calculate the exact optimum.
+Weights are uniform, all equal, or skewed with a small probability of a much
+heavier edge. We also test paths, cycles, stars and disconnected graphs.
+Each algorithm gets one warm-up and seven measured runs. We alternate the
+execution order and record all durations. The timer measures the C++ algorithm
+call, including its preparation, but excludes graph input and process startup.
+The machine is an Apple M5 Pro with 24 GB of memory.
+
+SLIDE 5 - 65 seconds
+This figure shows fixed density 0.15. Each point is the median across five
+graphs, after taking the median of seven runs for each graph. At 2048 vertices,
+Greedy takes approximately 16.87 milliseconds and Path Growing 4.95
+milliseconds. Path Growing is about 3.41 times faster in this comparison.
+This is consistent with avoiding a full edge sort on a dense graph. However,
+fixed density makes the edge count grow quadratically with the vertex count.
+Calling Path Growing linear refers to n plus m, not just n. We do not infer a
+universal scaling law from five sizes. The report also shows the ranges across
+the five independent graph instances.
+
+SLIDE 6 - 40 seconds
+For the sparse regime m equals two n, Greedy is still faster at the largest
+size: roughly 0.165 milliseconds compared with 0.240 milliseconds. Building
+vectors of adjacency lists has allocation and scanning costs. On these inputs,
+the better asymptotic bound does not yet compensate for those constants.
+The measured crossover depends on the workload and implementation.
+
+SLIDE 7 - 65 seconds
+Here we compare the returned weight with the exact optimum on 135 small random
+graphs. There are 45 graphs per weight distribution. These bars are average
+ratios, not worst-case guarantees.
+Greedy has a higher mean ratio for uniform and skewed weights. With equal
+weights, Path Growing has a slightly higher average ratio. Equal weights make
+maximising total weight equivalent to maximising the number of edges.
+Across these 135 graphs, Greedy returns a higher weight 60 times, Path Growing
+27 times, and there are 48 ties. We compute exact values only on small graphs.
+On larger graphs we can compare the algorithms with each other, but cannot
+claim how close either is to the unknown optimum.
+
+SLIDE 8 - 65 seconds
+The main conclusion is a trade-off. Path Growing saves runtime in our larger
+dense cases. Greedy often returns a higher weight in our sample and remains
+competitive on very sparse inputs. Neither algorithm wins on every input.
+Our limitations include one computer, generated graphs, five seeds per
+configuration, and exact reference values only up to 18 vertices. We analysed
+auxiliary space theoretically and did not measure peak memory. Execution on
+Merlin remains to be checked.
+One useful extension would choose the better candidate separately for each
+path, instead of selecting one global candidate. The current implementation
+can discard an edge in a separate component, so its result need not be maximal.
+That still respects its half-optimum guarantee.
+Validation included compilation, eight tests,
+an independent enumeration check of the exact reference, and validation of
+every measured result. We must be able to explain these checks and the code.
+
+Rehearsal target: about 7 minutes 20 seconds, leaving 40 seconds for pauses.
+Speak naturally and time the full rehearsal. The actual defense permits
+8 minutes for the presentation followed by 2-5 minutes for questions.
+Suggested division: one person explains slides 1-4, the other slides 5-8.
+Both people should understand both algorithms and the complete experiment.
+
+PERGUNTAS PARA TREINAR
+- Explica maximum weight, maximum cardinality, maximal e perfect.
+- Porque e que o Greedy garante metade do otimo?
+  Cada aresta escolhida bloqueia no maximo duas arestas do otimo, nao mais
+  pesadas do que ela. Portanto OPT <= 2 * Greedy.
+- Porque e que o Path Growing garante metade?
+  A soma dos dois candidatos cobre o peso otimo pelo argumento de atribuicao
+  ao primeiro extremo processado. O maior candidato tem pelo menos metade.
+- Porque nao e O(nm)?
+  Cada vertice e processado uma vez e cada entrada de adjacencia lida uma vez.
+- A garantia de 1/2 significa obter sempre 50%?
+  Nao. E um limite inferior de pior caso. Os resultados podem atingir 100%.
+- Porque nao basta a mesma seed sem guardar o gerador?
+  A implementacao, ordem de entrada e versao Python tambem podem importar.
+  Guardamos o codigo, seeds, ambiente e hashes para conferir a regeneracao.
+- Porque so calculam o otimo ate 18 vertices?
+  O nosso verificador por subconjuntos e exponencial. O problema admite
+  outros algoritmos exatos polinomiais que nao implementamos.
+- O Path Growing e sempre maximal?
+  Nao. Ver o exemplo desconexo 1,1,100 no relatorio.
+- Ha aprovacão do professor para a escolha?
+  Nao afirmamos essa aprovacao. Escolhemos dois metodos adequados ao topico
+  e justificamos a escolha tecnicamente.

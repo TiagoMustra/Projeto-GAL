@@ -3,3 +3,8 @@
 /projeto.txt
 __pycache__/
 .DS_Store
+
+# Local preparation and duplicate render formats
+/docs/DELIVERY-CHECKLIST.txt
+/experiments/data/validation.json
+/experiments/figures/*.pdf

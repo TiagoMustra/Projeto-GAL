@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="510" height="188" preserveAspectRatio="xMinYMin meet" viewBox="0 0 510 188" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="510" height="188"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-188)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="0" y="176" style="font-family: Helvetica; font-size: 11px;fill: rgb(6%,17%,27%); stroke:none;" transform="translate(0,352) scale(1,-1)">Quality against the exact optimum</text>
+			<path d="M 48,42.666667 L 468,42.666667 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="28.88" y="39.666666666666664" style="font-family: Helvetica; font-size: 8px;fill: rgb(39%,45%,52%); stroke:none;" transform="translate(0,79) scale(1,-1)">0.5</text>
+			<path d="M 48,62 L 468,62 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="28.88" y="58.99999999999999" style="font-family: Helvetica; font-size: 8px;fill: rgb(39%,45%,52%); stroke:none;" transform="translate(0,117) scale(1,-1)">0.6</text>
+			<path d="M 48,81.333333 L 468,81.333333 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="28.88" y="78.33333333333331" style="font-family: Helvetica; font-size: 8px;fill: rgb(39%,45%,52%); stroke:none;" transform="translate(0,156) scale(1,-1)">0.7</text>
+			<path d="M 48,100.666667 L 468,100.666667 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="28.88" y="97.66666666666667" style="font-family: Helvetica; font-size: 8px;fill: rgb(39%,45%,52%); stroke:none;" transform="translate(0,195) scale(1,-1)">0.8</text>
+			<path d="M 48,120 L 468,120 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="28.88" y="117.0" style="font-family: Helvetica; font-size: 8px;fill: rgb(39%,45%,52%); stroke:none;" transform="translate(0,234) scale(1,-1)">0.9</text>
+			<path d="M 48,139.333333 L 468,139.333333 Z" style="stroke: rgb(86%,89%,92%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="28.88" y="136.33333333333334" style="font-family: Helvetica; font-size: 8px;fill: rgb(39%,45%,52%); stroke:none;" transform="translate(0,272) scale(1,-1)">1.0</text>
+			<path d="M 106,101.913978 L 106,129.770785 Z" style="stroke: rgb(7%,38%,55%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<circle cx="106.0" cy="129.7707846174775" r="3.4" style="stroke: rgb(7%,38%,55%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,38%,55%); fill-rule: evenodd;"/>
+			<path d="M 102,101.913978 L 110,101.913978 Z" style="stroke: rgb(7%,38%,55%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 130,95.35 L 130,121.370347 Z" style="stroke: rgb(3%,50%,41%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<circle cx="130.0" cy="121.37034731408303" r="3.4" style="stroke: rgb(3%,50%,41%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,50%,41%); fill-rule: evenodd;"/>
+			<path d="M 126,95.35 L 134,95.35 Z" style="stroke: rgb(3%,50%,41%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="102.997" y="18" style="font-family: Helvetica; font-size: 9px;fill: rgb(6%,17%,27%); stroke:none;" transform="translate(0,36) scale(1,-1)">uniform</text>
+			<path d="M 246,62 L 246,123.854733 Z" style="stroke: rgb(7%,38%,55%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<circle cx="246.0" cy="123.85473251028806" r="3.4" style="stroke: rgb(7%,38%,55%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,38%,55%); fill-rule: evenodd;"/>
+			<path d="M 242,62 L 250,62 Z" style="stroke: rgb(7%,38%,55%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 270,91 L 270,126.025044 Z" style="stroke: rgb(3%,50%,41%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<circle cx="270.0" cy="126.02504409171077" r="3.4" style="stroke: rgb(3%,50%,41%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,50%,41%); fill-rule: evenodd;"/>
+			<path d="M 266,91 L 274,91 Z" style="stroke: rgb(3%,50%,41%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="246.993" y="18" style="font-family: Helvetica; font-size: 9px;fill: rgb(6%,17%,27%); stroke:none;" transform="translate(0,36) scale(1,-1)">equal</text>
+			<path d="M 386,44.438171 L 386,129.628436 Z" style="stroke: rgb(7%,38%,55%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<circle cx="386.0" cy="129.6284360703656" r="3.4" style="stroke: rgb(7%,38%,55%); stroke-linecap: butt; stroke-width: 1; fill: rgb(7%,38%,55%); fill-rule: evenodd;"/>
+			<path d="M 382,44.438171 L 390,44.438171 Z" style="stroke: rgb(7%,38%,55%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 410,45.189234 L 410,116.949801 Z" style="stroke: rgb(3%,50%,41%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<circle cx="410.0" cy="116.9498005245287" r="3.4" style="stroke: rgb(3%,50%,41%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,50%,41%); fill-rule: evenodd;"/>
+			<path d="M 406,45.189234 L 414,45.189234 Z" style="stroke: rgb(3%,50%,41%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="382.745" y="18" style="font-family: Helvetica; font-size: 9px;fill: rgb(6%,17%,27%); stroke:none;" transform="translate(0,36) scale(1,-1)">skewed</text>
+			<text x="48" y="1" style="font-family: Helvetica; font-size: 8px;fill: rgb(39%,45%,52%); stroke:none;" transform="translate(0,2) scale(1,-1)">Dots: mean weight / OPT. Lower caps: minimum. 45 graphs per distribution.</text>
+		</g>
+	</g>
+</svg>

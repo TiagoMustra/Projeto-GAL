@@ -1,3 +1,4 @@
+// Authors: João Cruz e Tiago Santos.
 #include "matching.hpp"
 
 #include <algorithm>

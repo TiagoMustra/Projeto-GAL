@@ -1,0 +1,528 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-01T19:31:00.822826+00:00",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "cpu": "Apple M5 Pro",
+    "memory": "24 GB",
+    "python": "3.9.6",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "compile_flags": "-O2 -Wall -Wextra -Wpedantic -std=c++17",
+    "sdk": "MacOSX26.5.sdk",
+    "source_sha256": {
+      "src/main.cpp": "3976f76171e52d21163ac3b0a4f19f51e1af650469139da06058600a7db21c2d",
+      "src/matching.cpp": "3b9155ef48328149172168dc14aab797c8a75bc3d4533c8c7e827c302684971c",
+      "src/matching.hpp": "72d4f8298aad6aa02e1a96df5c2d02aea13712de7eac841be0efaa1077a41a09"
+    },
+    "current_source_sha256": {
+      "src/main.cpp": "5f72f808e32f8c83c886089797319938fd3e3ee2df6e618a42e1e8e2287af83c",
+      "src/matching.cpp": "0e4eef1309df862cf60b36317b694520789f812c316c3c96f149ac2e7ecfd693",
+      "src/matching.hpp": "a1f2493d025c05e3fc19eb0945fde61713348a4e97dd59be76a408171c189773"
+    },
+    "post_measurement_change": "Comment headers standardised after measurement; executable algorithm bodies unchanged. source_sha256 retains measured hashes, current_source_sha256 records the current files."
+  },
+  "protocol": {
+    "master_seed": 20261201,
+    "repeats": 7,
+    "warmups": 1,
+    "ordering": "alternating per graph and repetition",
+    "timer": "C++ algorithm call only"
+  },
+  "scaling": [
+    {
+      "model": "random",
+      "parameter": 0.02,
+      "n": 128,
+      "m": 163,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.005375,
+          "min_ms": 0.005208,
+          "max_ms": 0.005458
+        },
+        "path-growing": {
+          "median_ms": 0.015625,
+          "min_ms": 0.0155,
+          "max_ms": 0.016875
+        }
+      }
+    },
+    {
+      "model": "random",
+      "parameter": 0.02,
+      "n": 256,
+      "m": 653,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.021125,
+          "min_ms": 0.020417,
+          "max_ms": 0.021459
+        },
+        "path-growing": {
+          "median_ms": 0.040125,
+          "min_ms": 0.039667,
+          "max_ms": 0.040459
+        }
+      }
+    },
+    {
+      "model": "random",
+      "parameter": 0.02,
+      "n": 512,
+      "m": 2616,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.095041,
+          "min_ms": 0.092541,
+          "max_ms": 0.096709
+        },
+        "path-growing": {
+          "median_ms": 0.108292,
+          "min_ms": 0.103958,
+          "max_ms": 0.110417
+        }
+      }
+    },
+    {
+      "model": "random",
+      "parameter": 0.02,
+      "n": 1024,
+      "m": 10476,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.430375,
+          "min_ms": 0.421875,
+          "max_ms": 0.484459
+        },
+        "path-growing": {
+          "median_ms": 0.309,
+          "min_ms": 0.289292,
+          "max_ms": 0.320958
+        }
+      }
+    },
+    {
+      "model": "random",
+      "parameter": 0.02,
+      "n": 2048,
+      "m": 41923,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 1.96325,
+          "min_ms": 1.91075,
+          "max_ms": 2.006417
+        },
+        "path-growing": {
+          "median_ms": 0.945875,
+          "min_ms": 0.917625,
+          "max_ms": 0.955375
+        }
+      }
+    },
+    {
+      "model": "random",
+      "parameter": 0.15,
+      "n": 128,
+      "m": 1219,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.040792,
+          "min_ms": 0.040375,
+          "max_ms": 0.041208
+        },
+        "path-growing": {
+          "median_ms": 0.041666,
+          "min_ms": 0.040916,
+          "max_ms": 0.042291
+        }
+      }
+    },
+    {
+      "model": "random",
+      "parameter": 0.15,
+      "n": 256,
+      "m": 4896,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.193625,
+          "min_ms": 0.188167,
+          "max_ms": 0.19475
+        },
+        "path-growing": {
+          "median_ms": 0.111209,
+          "min_ms": 0.109958,
+          "max_ms": 0.113084
+        }
+      }
+    },
+    {
+      "model": "random",
+      "parameter": 0.15,
+      "n": 512,
+      "m": 19622,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.857875,
+          "min_ms": 0.8485,
+          "max_ms": 0.868792
+        },
+        "path-growing": {
+          "median_ms": 0.3605,
+          "min_ms": 0.355584,
+          "max_ms": 0.368584
+        }
+      }
+    },
+    {
+      "model": "random",
+      "parameter": 0.15,
+      "n": 1024,
+      "m": 78566,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 3.880209,
+          "min_ms": 3.809791,
+          "max_ms": 3.937875
+        },
+        "path-growing": {
+          "median_ms": 1.269041,
+          "min_ms": 1.2465,
+          "max_ms": 1.299959
+        }
+      }
+    },
+    {
+      "model": "random",
+      "parameter": 0.15,
+      "n": 2048,
+      "m": 314419,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 16.870416,
+          "min_ms": 16.706209,
+          "max_ms": 17.048291
+        },
+        "path-growing": {
+          "median_ms": 4.95375,
+          "min_ms": 4.899959,
+          "max_ms": 5.057459
+        }
+      }
+    },
+    {
+      "model": "sparse",
+      "parameter": 4,
+      "n": 128,
+      "m": 256,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.00825,
+          "min_ms": 0.007792,
+          "max_ms": 0.008333
+        },
+        "path-growing": {
+          "median_ms": 0.021625,
+          "min_ms": 0.020917,
+          "max_ms": 0.022541
+        }
+      }
+    },
+    {
+      "model": "sparse",
+      "parameter": 4,
+      "n": 256,
+      "m": 512,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.016542,
+          "min_ms": 0.016333,
+          "max_ms": 0.01675
+        },
+        "path-growing": {
+          "median_ms": 0.035167,
+          "min_ms": 0.034458,
+          "max_ms": 0.036166
+        }
+      }
+    },
+    {
+      "model": "sparse",
+      "parameter": 4,
+      "n": 512,
+      "m": 1024,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.034958,
+          "min_ms": 0.034083,
+          "max_ms": 0.036834
+        },
+        "path-growing": {
+          "median_ms": 0.064333,
+          "min_ms": 0.059417,
+          "max_ms": 0.069416
+        }
+      }
+    },
+    {
+      "model": "sparse",
+      "parameter": 4,
+      "n": 1024,
+      "m": 2048,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.075875,
+          "min_ms": 0.074834,
+          "max_ms": 0.07675
+        },
+        "path-growing": {
+          "median_ms": 0.118333,
+          "min_ms": 0.115791,
+          "max_ms": 0.119584
+        }
+      }
+    },
+    {
+      "model": "sparse",
+      "parameter": 4,
+      "n": 2048,
+      "m": 4096,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.164833,
+          "min_ms": 0.158708,
+          "max_ms": 0.1655
+        },
+        "path-growing": {
+          "median_ms": 0.240333,
+          "min_ms": 0.235083,
+          "max_ms": 0.2415
+        }
+      }
+    },
+    {
+      "model": "sparse",
+      "parameter": 16,
+      "n": 128,
+      "m": 1024,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.033292,
+          "min_ms": 0.031833,
+          "max_ms": 0.033959
+        },
+        "path-growing": {
+          "median_ms": 0.0395,
+          "min_ms": 0.037416,
+          "max_ms": 0.04075
+        }
+      }
+    },
+    {
+      "model": "sparse",
+      "parameter": 16,
+      "n": 256,
+      "m": 2048,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.072041,
+          "min_ms": 0.070541,
+          "max_ms": 0.072833
+        },
+        "path-growing": {
+          "median_ms": 0.070375,
+          "min_ms": 0.069208,
+          "max_ms": 0.070958
+        }
+      }
+    },
+    {
+      "model": "sparse",
+      "parameter": 16,
+      "n": 512,
+      "m": 4096,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.156417,
+          "min_ms": 0.151542,
+          "max_ms": 0.159833
+        },
+        "path-growing": {
+          "median_ms": 0.132625,
+          "min_ms": 0.131292,
+          "max_ms": 0.133833
+        }
+      }
+    },
+    {
+      "model": "sparse",
+      "parameter": 16,
+      "n": 1024,
+      "m": 8192,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.331709,
+          "min_ms": 0.322625,
+          "max_ms": 0.335666
+        },
+        "path-growing": {
+          "median_ms": 0.2635,
+          "min_ms": 0.25825,
+          "max_ms": 0.266917
+        }
+      }
+    },
+    {
+      "model": "sparse",
+      "parameter": 16,
+      "n": 2048,
+      "m": 16384,
+      "algorithms": {
+        "greedy": {
+          "median_ms": 0.709375,
+          "min_ms": 0.701292,
+          "max_ms": 0.712542
+        },
+        "path-growing": {
+          "median_ms": 0.530459,
+          "min_ms": 0.526083,
+          "max_ms": 0.545625
+        }
+      }
+    }
+  ],
+  "quality": [
+    {
+      "distribution": "uniform",
+      "count": 45,
+      "algorithms": {
+        "greedy": {
+          "mean": 0.9505385411248835,
+          "minimum": 0.8064516129032258
+        },
+        "path-growing": {
+          "mean": 0.9070880033487053,
+          "minimum": 0.7725
+        }
+      }
+    },
+    {
+      "distribution": "equal",
+      "count": 45,
+      "algorithms": {
+        "greedy": {
+          "mean": 0.9199382716049382,
+          "minimum": 0.6
+        },
+        "path-growing": {
+          "mean": 0.9311640211640212,
+          "minimum": 0.75
+        }
+      }
+    },
+    {
+      "distribution": "skewed",
+      "count": 45,
+      "algorithms": {
+        "greedy": {
+          "mean": 0.9498022555363739,
+          "minimum": 0.509162951956414
+        },
+        "path-growing": {
+          "mean": 0.8842231061613554,
+          "minimum": 0.5130477597242737
+        }
+      }
+    }
+  ],
+  "families": [
+    {
+      "family": "path",
+      "count": 15,
+      "algorithms": {
+        "greedy": {
+          "mean": 0.939241627340917,
+          "minimum": 0.7777777777777778
+        },
+        "path-growing": {
+          "mean": 0.9482881317574782,
+          "minimum": 0.5144678764100049
+        }
+      }
+    },
+    {
+      "family": "cycle",
+      "count": 15,
+      "algorithms": {
+        "greedy": {
+          "mean": 0.9070282430029352,
+          "minimum": 0.7528621204579393
+        },
+        "path-growing": {
+          "mean": 0.9723483196291666,
+          "minimum": 0.7528621204579393
+        }
+      }
+    },
+    {
+      "family": "star",
+      "count": 15,
+      "algorithms": {
+        "greedy": {
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "path-growing": {
+          "mean": 1.0,
+          "minimum": 1.0
+        }
+      }
+    },
+    {
+      "family": "disconnected",
+      "count": 15,
+      "algorithms": {
+        "greedy": {
+          "mean": 1.0,
+          "minimum": 1.0
+        },
+        "path-growing": {
+          "mean": 0.832178557462719,
+          "minimum": 0.507396449704142
+        }
+      }
+    },
+    {
+      "family": "hub",
+      "count": 15,
+      "algorithms": {
+        "greedy": {
+          "mean": 0.9289278887189845,
+          "minimum": 0.7777777777777778
+        },
+        "path-growing": {
+          "mean": 0.9181078069769625,
+          "minimum": 0.6650197628458498
+        }
+      }
+    }
+  ],
+  "counts": {
+    "scaling": {
+      "graphs": 100,
+      "greedy_wins": 90,
+      "path_wins": 10,
+      "ties": 0
+    },
+    "quality": {
+      "graphs": 135,
+      "greedy_wins": 60,
+      "path_wins": 27,
+      "ties": 48
+    },
+    "structured": {
+      "graphs": 75,
+      "greedy_wins": 23,
+      "path_wins": 25,
+      "ties": 27
+    }
+  }
+}

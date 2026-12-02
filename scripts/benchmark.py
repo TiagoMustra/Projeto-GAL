@@ -1,3 +1,4 @@
+# Authors: João Cruz e Tiago Santos.
 """Generate weighted graphs, run both C++ algorithms, and record their results."""
 
 import argparse
