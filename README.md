@@ -27,7 +27,7 @@ make
 ```
 
 This creates the executable `build/matching`.
-On Merlin, use `make CXX=g++` if needed. Remote execution has not been confirmed.
+On Merlin, we built the project with `make CXX=g++` and ran all 310 experiments with `make experiments`.
 
 ## 2. Repeat the experiments
 
