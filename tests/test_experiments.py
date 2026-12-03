@@ -1,8 +1,8 @@
-# Authors: João Cruz and Tiago Santos.
+# Authors: João Cruz (xcruzjo00) and Tiago Santos (xsantot00)
 import itertools, random, tempfile, unittest
 from pathlib import Path
 from scripts.run_experiments import make_graph, instances
-from scripts.experiment_utils import ALGORITHMS, exact_weight, run_matching, validate_matching, write_graph
+from scripts.run_experiments import ALGORITHMS, exact_weight, run_matching, validate_matching, write_graph
 
 class ExperimentTests(unittest.TestCase):
     def test_seed_and_simple_graph_contract(self):

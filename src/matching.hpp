@@ -1,4 +1,4 @@
-// Authors: João Cruz and Tiago Santos.
+// Authors: João Cruz (xcruzjo00) and Tiago Santos (xsantot00)
 #ifndef GAL_MATCHING_HPP
 #define GAL_MATCHING_HPP
 

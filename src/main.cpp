@@ -1,4 +1,4 @@
-// Authors: João Cruz and Tiago Santos.
+// Authors: João Cruz (xcruzjo00) and Tiago Santos (xsantot00)
 #include "matching.hpp"
 
 #include <chrono>
@@ -12,13 +12,13 @@ namespace {
 gal::Graph read_graph(const char* path) {
     std::ifstream input(path);
     if (!input) {
-        throw std::runtime_error(std::string("cannot open ") + path);
+        throw std::runtime_error(std::string("Cannot open ") + path);
     }
 
     int vertices = 0;
     int edge_count = 0;
     if (!(input >> vertices >> edge_count) || vertices < 0 || edge_count < 0) {
-        throw std::runtime_error("invalid graph header");
+        throw std::runtime_error("Invalid graph header");
     }
 
     gal::Graph graph{vertices, {}};
@@ -27,13 +27,13 @@ gal::Graph read_graph(const char* path) {
         if (!(input >> edge.u >> edge.v >> edge.weight) ||
             edge.u < 0 || edge.u >= vertices || edge.v < 0 || edge.v >= vertices ||
             edge.u == edge.v || edge.weight <= 0) {
-            throw std::runtime_error("invalid edge at position " + std::to_string(i + 1));
+            throw std::runtime_error("Invalid edge at position " + std::to_string(i + 1));
         }
         graph.edges.push_back(edge);
     }
     input >> std::ws;
     if (!input.eof()) {
-        throw std::runtime_error("extra data after the last edge");
+        throw std::runtime_error("Extra data after the last edge");
     }
     return graph;
 }

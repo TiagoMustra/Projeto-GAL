@@ -1,32 +1,14 @@
 {
-  "schema": 1,
   "protocol": {
     "master_seed": 20261201,
     "repeats": 7,
-    "warmups": 1,
-    "ordering": "alternating per graph and repetition",
-    "timer": "C++ algorithm call only"
+    "warmups": 1
   },
   "environment": {
-    "timestamp_utc": "2026-12-01T19:31:00.822826+00:00",
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "cpu": "Apple M5 Pro",
-    "memory": "24 GB",
-    "python": "3.9.6",
     "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
-    "compile_flags": "-O2 -Wall -Wextra -Wpedantic -std=c++17",
-    "sdk": "MacOSX26.5.sdk",
-    "source_sha256": {
-      "src/main.cpp": "3976f76171e52d21163ac3b0a4f19f51e1af650469139da06058600a7db21c2d",
-      "src/matching.cpp": "3b9155ef48328149172168dc14aab797c8a75bc3d4533c8c7e827c302684971c",
-      "src/matching.hpp": "72d4f8298aad6aa02e1a96df5c2d02aea13712de7eac841be0efaa1077a41a09"
-    },
-    "current_source_sha256": {
-      "src/main.cpp": "3d974f0b87cb07210231e9bb97067c3631d4728519854d23eb96ae5fdfd0aecc",
-      "src/matching.cpp": "92c7aa1ef86d1fb7ccb96f2d13bc6e6a15b630d73932ac7c3dbdbab2fb687139",
-      "src/matching.hpp": "3828df4d2e764b9528bb6aaeeb51e76c9736fba034894f96a7e9aae080ea2f66"
-    },
-    "post_measurement_change": "Comment headers, comments and error messages revised after measurement. Algorithm bodies unchanged; source_sha256 retains measured hashes."
+    "compile_flags": "-O2 -Wall -Wextra -Wpedantic -std=c++17"
   },
   "graphs": [
     {"suite":"scaling","n":128,"model":"random","parameter":0.02,"distribution":"uniform","seed":609144522,"edges":163,"graph_sha256":"ababf9c42de53b8717cdab6bd78fed43139229f869696e7d1b053207c7275589","optimum":null,"algorithms":{"greedy":{"weight":3096,"raw_ns":[5625,5666,5417,4875,5417,5167,4083],"median_ns":5417,"fraction_of_optimum":null},"path-growing":{"weight":2745,"raw_ns":[14708,15500,14625,15500,16208,16334,15833],"median_ns":15500,"fraction_of_optimum":null}}},

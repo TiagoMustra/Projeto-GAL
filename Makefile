@@ -1,3 +1,4 @@
+# Authors: João Cruz (xcruzjo00) and Tiago Santos (xsantot00)
 CXXFLAGS ?= -O2 -Wall -Wextra -Wpedantic
 CXXFLAGS += -std=c++17
 DATA ?= experiments/data/experiments.json

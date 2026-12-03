@@ -1,6 +1,6 @@
 # GALe Topic 10 - Weighted Matching
 
-João Cruz (xcruzjo00) and Tiago Santos (xsanto00).
+João Cruz (xcruzjo00) and Tiago Santos (xsantot00).
 
 We compare Greedy and Path Growing for maximum-weight matching in undirected
 graphs with positive weights. Both guarantee at least half the optimal weight.
@@ -10,9 +10,8 @@ graphs with positive weights. Both guarantee at least half the optimal weight.
 - `src/matching.hpp`: graph, edge and matching types.
 - `src/matching.cpp`: the two algorithms.
 - `src/main.cpp`: graph input, algorithm selection, timing and JSON output.
-- `scripts/experiment_utils.py`: shared functions for calling the C++ program,
-  checking matchings and computing the exact optimum on small graphs.
-- `scripts/run_experiments.py`: generate the 310 inputs and record measurements.
+- `scripts/run_experiments.py`: generate the 310 inputs, run and validate the
+  C++ results, compute small exact references and save measurements.
 - `scripts/plot_results.py`: read measurements and draw four plots.
 - `experiments/data/experiments.json`: original measurements used in the report.
 - `docs/xcruzjo00.pdf`: report.
@@ -20,7 +19,8 @@ graphs with positive weights. Both guarantee at least half the optimal weight.
 
 ## 1. Compile
 
-A C++17 compiler and Make are required. Run commands from the project folder.
+A C++17 compiler and Make are required. Extract the ZIP and run commands from
+the extracted `Projeto-GAL` folder. All project paths are relative to that folder.
 
 ```sh
 make
@@ -28,39 +28,8 @@ make
 
 This creates the executable `build/matching`.
 On Merlin, use `make CXX=g++` if needed. Remote execution has not been confirmed.
-On the Mac used for the measurements, compilation required SDK 26.5:
 
-```sh
-make CPPFLAGS="-isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk" \
-     LDFLAGS="-isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk"
-```
-
-## 2. Run the example
-
-Create a small input with path weights 4, 7, 4:
-
-```sh
-mkdir -p examples
-cat > examples/weighted-path.txt <<'EOF'
-4 3
-0 1 4
-1 2 7
-2 3 4
-EOF
-```
-
-Then run both algorithms:
-
-```sh
-./build/matching greedy examples/weighted-path.txt
-./build/matching path-growing examples/weighted-path.txt
-```
-
-The weights are 7 and 8. Each command prints JSON to the terminal; it does not
-create a result file. Input starts with `n m`, followed by `m` lines of
-`u v weight`. Vertices and input edge IDs start at 0.
-
-## 3. Repeat the experiments
+## 2. Repeat the experiments
 
 Python 3 is required, with no extra packages.
 
@@ -72,9 +41,19 @@ This generates 310 inputs using fixed seeds, runs both algorithms and saves
 new measurements in `experiments/data/rerun.json`. Each algorithm has one
 warm-up and seven timed runs per input. Input graph files are temporary and
 are removed when the script finishes. Times depend on the machine and load.
-The original `experiments.json` is preserved.
+The original `experiments.json` contains the measurements used in the report,
+including seven timings and the matching weight for each algorithm and input.
+Its protocol and environment fields record how and where they were measured.
+`rerun.json` contains a new run; it is not included in the submission.
+The original `experiments.json` is preserved. The output name is set by the
+Makefile, not chosen according to whether another file exists. Running this
+command again replaces `rerun.json`.
 
-## 4. Draw plots
+The Python script calls `build/matching` automatically for each input. The
+C++ program prints its result; Python collects these results and writes the
+JSON file.
+
+## 3. Draw plots
 
 Install ReportLab once:
 
@@ -88,13 +67,13 @@ Draw plots from the original measurements:
 make figures
 ```
 
-Or use the new measurements from step 3:
+Or use the new measurements from step 2:
 
 ```sh
 make figures DATA=experiments/data/rerun.json
 ```
 
-Both commands write four plots as PDF and SVG in `experiments/figures/`,
+Both commands write four PDF plots in `experiments/figures/`,
 replacing existing plots. They do not change JSON data or the report.
 The plots are runtime-density, runtime-sparse, quality-distributions and
 quality-families. No summary JSON file is needed.
@@ -104,8 +83,9 @@ quality-families. No summary JSON file is needed.
 `tests/` contains the final checks. `make test` runs them after compilation.
 `scripts/benchmark.py` runs an optional, smaller 40-input experiment.
 `make benchmark` saves its results to `results/benchmark.csv`; these are
-separate from the 310-input study in the report. Both experiment scripts
-use `experiment_utils.py` rather than importing one another.
+separate from the 310-input study in the report. The optional benchmark and
+tests import support functions from
+`run_experiments.py`. Importing it does not start the experiments.
 These development tools are omitted from the submission ZIP.
 
 `make clean` removes `build/` only. Python may create `__pycache__/` folders;

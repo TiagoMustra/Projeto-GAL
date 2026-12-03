@@ -1,4 +1,4 @@
-# Authors: João Cruz and Tiago Santos.
+# Authors: João Cruz (xcruzjo00) and Tiago Santos (xsantot00)
 """Run the optional 40-graph benchmark and save a CSV table."""
 
 import argparse
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts.experiment_utils import (
+from scripts.run_experiments import (
     ALGORITHMS, exact_weight, run_matching, validate_matching, write_graph,
 )
 
@@ -61,9 +61,9 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "results" / "benchmark.csv")
     args = parser.parse_args()
     if min(args.sizes) < 2 or not all(0 < density <= 1 for density in args.densities):
-        parser.error("sizes must be at least 2 and densities must be in (0, 1]")
+        parser.error("Sizes must be at least 2 and densities must be in (0, 1]")
     if min(args.instances, args.repeats) < 1:
-        parser.error("instances and repeats must be positive")
+        parser.error("Instances and repeats must be positive")
 
     rows = list(benchmark(args))
     args.output.parent.mkdir(parents=True, exist_ok=True)

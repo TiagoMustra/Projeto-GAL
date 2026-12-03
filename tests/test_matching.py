@@ -1,4 +1,4 @@
-# Authors: João Cruz and Tiago Santos.
+# Authors: João Cruz (xcruzjo00) and Tiago Santos (xsantot00)
 
 import itertools
 import random
@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.experiment_utils import (
+from scripts.run_experiments import (
     ALGORITHMS, BINARY, exact_weight, run_matching, validate_matching, write_graph,
 )
 
@@ -56,7 +56,7 @@ class MatchingTests(unittest.TestCase):
                 [str(BINARY), "greedy", str(path)], capture_output=True, text=True,
             )
         self.assertEqual(result.returncode, 1)
-        self.assertIn("invalid edge", result.stderr)
+        self.assertIn("Invalid edge", result.stderr)
 
 
 if __name__ == "__main__":

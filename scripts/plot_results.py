@@ -1,10 +1,9 @@
-#!/usr/bin/env python3
-# Authors: João Cruz and Tiago Santos.
+# Authors: João Cruz (xcruzjo00) and Tiago Santos (xsantot00)
 """Draw the four experiment plots from recorded results."""
 import argparse, json, math, statistics
 from pathlib import Path
 from reportlab.graphics.shapes import Drawing, Line, Circle, String, PolyLine
-from reportlab.graphics import renderPDF, renderSVG
+from reportlab.graphics import renderPDF
 from reportlab.lib import colors
 ROOT=Path(__file__).resolve().parents[1]
 BLUE=colors.HexColor('#14628E'); GREEN=colors.HexColor('#09806B'); INK=colors.HexColor('#102C47'); GRAY=colors.HexColor('#657487')
@@ -95,7 +94,7 @@ def main():
     figdir=ROOT/'experiments/figures';figdir.mkdir(parents=True,exist_ok=True)
     figs={'runtime-density':scaling_plot(s,'random',[.02,.15],'Runtime with fixed density'), 'runtime-sparse':scaling_plot(s,'sparse',[4,16],'Runtime with linear edge growth'), 'quality-distributions':quality_plot(s),'quality-families':family_plot(s)}
     for name,d in figs.items():
-        renderPDF.drawToFile(d,str(figdir/(name+'.pdf')));renderSVG.drawToFile(d,str(figdir/(name+'.svg')))
-    print('Saved four plots as PDF and SVG in',figdir)
+        renderPDF.drawToFile(d,str(figdir/(name+'.pdf')))
+    print('Saved four PDF plots in',figdir)
 
 if __name__=='__main__': main()

@@ -1,12 +1,63 @@
-#!/usr/bin/env python3
-# Authors: João Cruz and Tiago Santos.
-"""Run the matching experiments."""
-import argparse, hashlib, json, os, platform, random, statistics, subprocess, sys, tempfile
+# Authors: João Cruz (xcruzjo00) and Tiago Santos (xsantot00)
+
+import argparse, hashlib, json, os, platform, random, statistics, subprocess, tempfile
 from pathlib import Path
-from datetime import datetime, timezone
+from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
-from scripts.experiment_utils import ALGORITHMS, exact_weight, run_matching, validate_matching, write_graph
+ALGORITHMS = ("greedy", "path-growing")
+BINARY = ROOT / "build" / "matching"
+
+
+def write_graph(path, vertices, edges):
+    with path.open("w") as file:
+        file.write(f"{vertices} {len(edges)}\n")
+        for u, v, weight in edges:
+            file.write(f"{u} {v} {weight}\n")
+
+
+def run_matching(algorithm, path):
+    output = subprocess.run(
+        [str(BINARY), algorithm, str(path)], check=True, capture_output=True, text=True,
+    )
+    return json.loads(output.stdout)
+
+
+def validate_matching(result, edges):
+    used = set()
+    weight = 0
+    for edge_id in result["edge_ids"]:
+        if not 0 <= edge_id < len(edges):
+            raise ValueError(f"Invalid edge ID: {edge_id}")
+        u, v, value = edges[edge_id]
+        if u in used or v in used:
+            raise ValueError("2 selected edges share a vertex")
+        used.update((u, v))
+        weight += value
+    if weight != result["weight"]:
+        raise ValueError(f"Expected matching weight {weight}, got {result['weight']}")
+
+
+def exact_weight(vertices, edges):
+    adjacency = [[] for _ in range(vertices)]
+    for u, v, weight in edges:
+        adjacency[u].append((v, weight))
+        adjacency[v].append((u, weight))
+
+    @lru_cache(maxsize=None)
+    def best(remaining):
+        if not remaining:
+            return 0
+        first_bit = remaining & -remaining
+        u = first_bit.bit_length() - 1
+        without_u = remaining ^ first_bit
+        optimum = best(without_u)
+        for v, weight in adjacency[u]:
+            partner_bit = 1 << v
+            if without_u & partner_bit:
+                optimum = max(optimum, weight + best(without_u ^ partner_bit))
+        return optimum
+
+    return best((1 << vertices) - 1)
 
 
 def make_graph(n, model, parameter, distribution, seed):
@@ -33,7 +84,7 @@ def make_graph(n, model, parameter, distribution, seed):
         pairs=[(u,v) for u in range(n) for v in range(u+1,n) if u//3==v//3]
     elif model=='hub':
         pairs=[(u,v) for u in range(n) for v in range(u+1,n) if u<2 or v==u+1]
-    else: raise ValueError(model)
+    else: raise ValueError(f"Unknown graph model: {model}")
     def weight():
         if distribution=='uniform': return rng.randint(1,100)
         if distribution=='equal': return 10
@@ -61,16 +112,21 @@ def instances():
 
 
 def environment():
-    cpu=platform.machine(); memory='not available'
+    cpu = platform.machine()
     try:
-        p=subprocess.run(['/usr/sbin/system_profiler','SPHardwareDataType','-json'],capture_output=True,text=True,timeout=20)
-        h=json.loads(p.stdout)['SPHardwareDataType'][0]
-        cpu=h.get('chip_type',h.get('cpu_type',cpu)); memory=h.get('physical_memory',memory)
-    except (OSError,ValueError,KeyError,subprocess.TimeoutExpired): pass
-    return dict(timestamp_utc=datetime.now(timezone.utc).isoformat(),os=platform.platform(),cpu=cpu,memory=memory,
-                python=sys.version.split()[0],compiler=subprocess.run([os.environ.get('CXX','c++'),'--version'],capture_output=True,text=True).stdout.splitlines()[0],
-                compile_flags='-O2 -Wall -Wextra -Wpedantic -std=c++17',sdk=os.environ.get('GALE_SDK','platform default'),
-                source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'src').glob('*'))})
+        result = subprocess.run(
+            ['/usr/sbin/system_profiler', 'SPHardwareDataType', '-json'],
+            capture_output=True, text=True, timeout=20,
+        )
+        hardware = json.loads(result.stdout)['SPHardwareDataType'][0]
+        cpu = hardware.get('chip_type', hardware.get('cpu_type', cpu))
+    except (OSError, ValueError, KeyError, subprocess.TimeoutExpired):
+        pass
+    compiler = subprocess.run(
+        [os.environ.get('CXX', 'c++'), '--version'], capture_output=True, text=True,
+    ).stdout.splitlines()[0]
+    return dict(os=platform.platform(), cpu=cpu, compiler=compiler,
+                compile_flags='-O2 -Wall -Wextra -Wpedantic -std=c++17')
 
 
 def main():
@@ -78,7 +134,7 @@ def main():
     parser.add_argument('--output',type=Path,default=ROOT/'experiments/data/experiments.json')
     parser.add_argument('--repeats',type=int,default=7)
     args=parser.parse_args()
-    if args.repeats<1: parser.error('repeats must be positive')
+    if args.repeats<1: parser.error('Repeats must be positive')
     results=[]
     with tempfile.TemporaryDirectory() as td:
         path=Path(td)/'graph.txt'
@@ -101,7 +157,7 @@ def main():
                 record['algorithms'][a]=dict(weight=answers[a],raw_ns=timings[a],median_ns=statistics.median(timings[a]),fraction_of_optimum=answers[a]/optimum if optimum else None)
             results.append(record)
             if (index+1)%25==0: print('Measured',index+1,'graphs',flush=True)
-    document=dict(schema=1,protocol=dict(master_seed=20261201,repeats=args.repeats,warmups=1,ordering='alternating per graph and repetition',timer='C++ algorithm call only'),environment=environment(),graphs=results)
+    document=dict(protocol=dict(master_seed=20261201,repeats=args.repeats,warmups=1),environment=environment(),graphs=results)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     header=json.dumps({k:v for k,v in document.items() if k!='graphs'},indent=2)
     payload=header[:-2]+',\n  \"graphs\": [\n'+',\n'.join('    '+json.dumps(g,separators=(',',':')) for g in results)+'\n  ]\n}\n'
