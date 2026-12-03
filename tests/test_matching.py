@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.benchmark import (
+from scripts.experiment_utils import (
     ALGORITHMS, BINARY, exact_weight, run_matching, validate_matching, write_graph,
 )
 

@@ -2,7 +2,7 @@
 import itertools, random, tempfile, unittest
 from pathlib import Path
 from scripts.run_experiments import make_graph, instances
-from scripts.benchmark import ALGORITHMS, exact_weight, run_matching, validate_matching, write_graph
+from scripts.experiment_utils import ALGORITHMS, exact_weight, run_matching, validate_matching, write_graph
 
 class ExperimentTests(unittest.TestCase):
     def test_seed_and_simple_graph_contract(self):

@@ -1,7 +1,8 @@
 CXXFLAGS ?= -O2 -Wall -Wextra -Wpedantic
 CXXFLAGS += -std=c++17
+DATA ?= experiments/data/experiments.json
 
-.PHONY: all test benchmark experiments report clean
+.PHONY: all test benchmark experiments figures clean
 all: build/matching
 
 build/matching: src/main.cpp src/matching.cpp src/matching.hpp
@@ -15,10 +16,10 @@ benchmark: build/matching
 	python3 scripts/benchmark.py
 
 experiments: build/matching
-	python3 scripts/run_experiments.py
+	python3 scripts/run_experiments.py --output experiments/data/rerun.json
 
-report:
-	python3 scripts/build_report.py
+figures:
+	python3 scripts/plot_results.py --data $(DATA)
 
 clean:
 	rm -rf build

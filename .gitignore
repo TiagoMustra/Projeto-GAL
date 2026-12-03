@@ -8,3 +8,5 @@ __pycache__/
 /docs/DELIVERY-CHECKLIST.txt
 /experiments/data/validation.json
 /experiments/figures/*.pdf
+
+/experiments/data/rerun.json

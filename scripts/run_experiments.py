@@ -6,7 +6,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from scripts.benchmark import ALGORITHMS, exact_weight, run_matching, validate_matching, write_graph
+from scripts.experiment_utils import ALGORITHMS, exact_weight, run_matching, validate_matching, write_graph
 
 
 def make_graph(n, model, parameter, distribution, seed):
