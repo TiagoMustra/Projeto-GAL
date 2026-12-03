@@ -22,11 +22,11 @@
       "src/matching.hpp": "72d4f8298aad6aa02e1a96df5c2d02aea13712de7eac841be0efaa1077a41a09"
     },
     "current_source_sha256": {
-      "src/main.cpp": "5f72f808e32f8c83c886089797319938fd3e3ee2df6e618a42e1e8e2287af83c",
-      "src/matching.cpp": "0e4eef1309df862cf60b36317b694520789f812c316c3c96f149ac2e7ecfd693",
-      "src/matching.hpp": "a1f2493d025c05e3fc19eb0945fde61713348a4e97dd59be76a408171c189773"
+      "src/main.cpp": "3d974f0b87cb07210231e9bb97067c3631d4728519854d23eb96ae5fdfd0aecc",
+      "src/matching.cpp": "92c7aa1ef86d1fb7ccb96f2d13bc6e6a15b630d73932ac7c3dbdbab2fb687139",
+      "src/matching.hpp": "3828df4d2e764b9528bb6aaeeb51e76c9736fba034894f96a7e9aae080ea2f66"
     },
-    "post_measurement_change": "Comment headers standardised after measurement; executable algorithm bodies unchanged. source_sha256 retains measured hashes, current_source_sha256 records the current files."
+    "post_measurement_change": "Comment headers, comments and error messages revised after measurement. Algorithm bodies unchanged; source_sha256 retains measured hashes."
   },
   "graphs": [
     {"suite":"scaling","n":128,"model":"random","parameter":0.02,"distribution":"uniform","seed":609144522,"edges":163,"graph_sha256":"ababf9c42de53b8717cdab6bd78fed43139229f869696e7d1b053207c7275589","optimum":null,"algorithms":{"greedy":{"weight":3096,"raw_ns":[5625,5666,5417,4875,5417,5167,4083],"median_ns":5417,"fraction_of_optimum":null},"path-growing":{"weight":2745,"raw_ns":[14708,15500,14625,15500,16208,16334,15833],"median_ns":15500,"fraction_of_optimum":null}}},

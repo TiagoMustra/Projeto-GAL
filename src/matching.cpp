@@ -1,4 +1,4 @@
-// Authors: João Cruz e Tiago Santos.
+// Authors: João Cruz and Tiago Santos.
 #include "matching.hpp"
 
 #include <algorithm>
@@ -46,7 +46,7 @@ Matching path_growing(const Graph& graph) {
         int current = start;
         int candidate = 0;
         while (!removed[current]) {
-            // Removing the current vertex prevents a later path from reusing it.
+            // A vertex is processed once.
             removed[current] = true;
             auto best = graph.edges.size();
             int next = current;
@@ -74,4 +74,4 @@ Matching path_growing(const Graph& graph) {
     return std::move(candidates[heavier]);
 }
 
-} // namespace gal
+}

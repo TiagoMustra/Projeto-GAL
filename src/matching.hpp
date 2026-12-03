@@ -1,4 +1,4 @@
-// Authors: João Cruz e Tiago Santos.
+// Authors: João Cruz and Tiago Santos.
 #ifndef GAL_MATCHING_HPP
 #define GAL_MATCHING_HPP
 
@@ -27,6 +27,6 @@ struct Matching {
 Matching greedy(const Graph& graph);
 Matching path_growing(const Graph& graph);
 
-} // namespace gal
+}
 
 #endif

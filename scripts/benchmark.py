@@ -1,5 +1,5 @@
-# Authors: João Cruz e Tiago Santos.
-"""Generate weighted graphs, run both C++ algorithms, and record their results."""
+# Authors: João Cruz and Tiago Santos.
+"""Graph input, validation and benchmark helpers."""
 
 import argparse
 import csv
@@ -52,7 +52,7 @@ def validate_matching(result, edges):
 
 
 def exact_weight(vertices, edges):
-    """Return the optimum for a small graph using a subset recurrence."""
+    """Exact weight for small graphs."""
     adjacency = [[] for _ in range(vertices)]
     for u, v, weight in edges:
         adjacency[u].append((v, weight))

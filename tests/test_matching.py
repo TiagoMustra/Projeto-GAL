@@ -1,5 +1,4 @@
-# Authors: João Cruz e Tiago Santos.
-"""Integration tests for the matching executable."""
+# Authors: João Cruz and Tiago Santos.
 
 import itertools
 import random

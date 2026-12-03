@@ -1,0 +1,675 @@
+<!doctype html><html lang="pt-PT"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GALe: teoria, código e entrega</title><style>body{margin:0;background:#f1f5f8;color:#142d44;font:17px/1.65 system-ui,sans-serif}main{max-width:980px;margin:auto;background:white;padding:48px 56px}h1{font-size:38px;line-height:1.2}h2{font-size:24px;line-height:1.35;margin-top:2.3em;padding-top:1em;border-top:2px solid #dfe7ed}.lead{font-size:20px;color:#536579}aside{background:#e8f4ef;border-left:5px solid #238066;padding:20px}a{color:#086898}pre{background:#eef3f7;padding:18px;overflow:auto;font:14px/1.55 ui-monospace,monospace}code{font:0.88em ui-monospace,monospace;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:.94em}td,th{padding:10px;border-bottom:1px solid #d9e3eb;text-align:left;vertical-align:top}th{background:#eaf0f5}summary{cursor:pointer;font-weight:650}details{border-bottom:1px solid #d9e3eb;padding:14px 0}@media(max-width:700px){main{padding:22px}h1{font-size:30px}}@media print{body{background:white}main{padding:0}h2{break-after:avoid}}</style><main>
+<h1>GALe: perceber o trabalho e preparar a defesa</h1>
+<p class="lead">João Cruz e Tiago Santos · Tópico 10 · Guia de estudo em português, atualizado em 2 de dezembro de 2026.</p>
+<aside><b>Entrega atual:</b> um ZIP com 12 ficheiros, cerca de 64 KB, sem PowerPoint. O relatório tem cinco páginas. A extração do ZIP compilou e passou os oito testes no Mac. A execução no Merlin ainda não foi confirmada. Este guia é material de estudo e não entra no ZIP de entrega.</aside>
+<p><a href="GALe-entrega-projeto-sem-apresentacao.zip">ZIP atualizado</a> · <a href="xcruzjo00.pdf">Relatório inglês</a></p>
+<h2>1. A pergunta do projeto</h2>
+<p>Queremos comparar duas maneiras rápidas de escolher pares num grafo ponderado: Greedy e Path Growing. Medimos duas coisas diferentes: <b>quanto tempo demoram</b> e <b>qual o peso total da solução</b>. Um método pode ser mais rápido e devolver uma solução com menos peso. A pergunta é como essa troca varia com a dimensão, a quantidade de ligações, a estrutura e os pesos.</p>
+<p>O tópico permite dois ou três algoritmos, incluindo aproximações. A escolha de dois é suficiente quanto ao número pedido. Estes dois resolvem a mesma variante e têm a mesma garantia de pior caso, mas fazem escolhas diferentes e têm custos diferentes. Isso dá uma comparação focada. Não afirmamos aprovação prévia do docente.</p>
+<h2>2. O que é um matching?</h2>
+<p>Um grafo G=(V,E) tem vértices V e arestas E. Uma aresta liga dois vértices e tem um peso. Aqui as ligações não têm direção e os pesos são inteiros positivos. Um matching M é um subconjunto das arestas em que nenhum vértice pertence a duas arestas escolhidas.</p>
+<p>Imagina formar pares de pessoas: cada pessoa só pode estar num par. O peso pode representar o benefício desse par. O objetivo é maximizar a soma dos benefícios de todos os pares escolhidos.</p>
+<table><tr><th>Termo</th><th>Significado</th></tr><tr><td>Maximum-weight matching</td><td>Matching com a maior soma de pesos possível.</td></tr><tr><td>Maximum-cardinality matching</td><td>Matching com o maior número de arestas possível.</td></tr><tr><td>Maximal matching</td><td>Não é possível acrescentar outra aresta sem conflito. Não implica peso ótimo.</td></tr><tr><td>Perfect matching</td><td>Todos os vértices estão emparelhados. Não é uma exigência deste trabalho.</td></tr><tr><td>General graph</td><td>Não exigimos bipartição. São permitidos ciclos ímpares.</td></tr></table>
+<p>Os objetivos peso e cardinalidade podem divergir: num caminho com pesos 1,100,1, o matching de maior peso escolhe a aresta central, obtendo 100 com uma aresta. Um matching de duas arestas pode escolher as exteriores, mas só obtém peso 2.</p>
+<h2>3. O exemplo principal, sem saltar passos</h2>
+<pre>0 ----4---- 1 ----7---- 2 ----4---- 3</pre>
+<p><b>Greedy:</b> ordena pelos pesos, considera primeiro a aresta (1,2), de peso 7, e aceita-a. Os vértices 1 e 2 ficam ocupados. As outras duas arestas têm conflitos, por isso são rejeitadas. Resultado: peso 7 e ID de aresta 1.</p>
+<p><b>Path Growing:</b> começa em 0. Aresta (0,1), peso 4, vai para A. Em 1 escolhe (1,2), peso 7, para B. Em 2 escolhe (2,3), peso 4, para A. No fim, A pesa 8 e B pesa 7; devolve A. Resultado: peso 8 e IDs 0 e 2.</p>
+<p>O ótimo é 8, porque as duas arestas exteriores são compatíveis. O exemplo demonstra uma falha possível do Greedy; não demonstra que Path Growing ganha sempre.</p>
+<h2>4. A entrada e a saída do programa</h2>
+<pre>4 3
+0 1 4
+1 2 7
+2 3 4</pre>
+<p>A primeira linha indica quatro vértices e três arestas. Cada linha seguinte contém origem, destino e peso. Os vértices vão de 0 a n−1. Os IDs das arestas são as posições das linhas de arestas, começando em zero. Não são os nomes dos vértices.</p>
+<pre>./build/matching greedy examples/weighted-path.txt
+./build/matching path-growing examples/weighted-path.txt</pre>
+<p>O primeiro argumento escolhe o algoritmo; o segundo indica o ficheiro do grafo. Só há dois algoritmos implementados, portanto só se aceitam os dois nomes. É uma interface normal de linha de comandos. A validação deteta nomes desconhecidos e erros de escrita. Por exemplo, o nome correto é <code>path-growing</code>, não <code>path-growning</code>.</p>
+<p>A saída é JSON, por exemplo:</p>
+<pre>{"weight":7,"elapsed_ns":5417,"edge_ids":[1]}</pre>
+<p>O valor temporal acima é ilustrativo: cada execução mede a sua duração. <code>weight</code> é a soma dos pesos escolhidos; <code>elapsed_ns</code> é o tempo medido em nanossegundos; <code>edge_ids</code> identifica as arestas escolhidas. O formato permite ao Python ler os resultados automaticamente.</p>
+<h2>5. Os três ficheiros C++</h2>
+<table><tr><th>Ficheiro dentro do ZIP</th><th>Responsabilidade</th></tr><tr><td>src/matching.hpp</td><td>Define os tipos e declara as funções.</td></tr><tr><td>src/matching.cpp</td><td>Implementa os dois algoritmos.</td></tr><tr><td>src/main.cpp</td><td>Controla argumentos, lê o grafo, mede e imprime a solução.</td></tr></table>
+<p>Separar definições, algoritmos e programa principal é uma organização comum em C++. Não são três algoritmos: os dois métodos estão no mesmo ficheiro de implementação.</p>
+<p><code>Edge</code> guarda <code>u</code>, <code>v</code> e <code>weight</code>. <code>Graph</code> guarda o número de vértices e um vetor de arestas. <code>Matching</code> guarda o peso total e um vetor de IDs escolhidos.</p>
+<p>O peso total usa <code>std::int64_t</code>: um peso individual cabe em 32 bits, mas somar vários pode ultrapassar esse limite. Um teste usa duas arestas com peso 2 000 000 000 e espera 4 000 000 000.</p>
+<p><code>std::vector</code> representa uma sequência de tamanho variável. <code>std::size_t</code> é um tipo habitual para índices. <code>const Graph&amp;</code> permite consultar o grafo sem copiá-lo e sem o alterar. O namespace <code>gal</code> agrupa os nomes do projeto. As diretivas <code>#ifndef</code>/<code>#define</code> no cabeçalho evitam inclusões repetidas.</p>
+<h2>6. Greedy: cada operação tem uma razão</h2>
+<p><code>order</code> começa com os IDs 0,1,…,m−1, preenchidos por <code>iota</code>. Ordenamos esses IDs por peso decrescente. Não reorganizamos o vetor original: assim os IDs continuam a apontar para as linhas da entrada. Em empate de peso, vence o menor ID.</p>
+<p><code>used[v]</code> indica se o vértice já está emparelhado. Para cada aresta, se algum extremo estiver ocupado, a aresta é rejeitada. Caso contrário, ambos são marcados e o peso e ID entram no resultado. Esta condição mantém a validade do matching a cada passo.</p>
+<pre>ordenar arestas por peso decrescente
+para cada aresta (u,v):
+    se u e v estão livres:
+        escolher a aresta
+        marcar u e v como ocupados</pre>
+<p><b>Tempo:</b> inicializar vértices custa O(n), ordenar m IDs custa O(m log m) e percorrer a lista custa O(m). Total: O(n+m log m). O termo n é importante se houver muitos vértices isolados. <b>Memória auxiliar:</b> O(n+m), incluindo marcas, IDs e solução.</p>
+<p><b>Garantia de metade:</b> considera uma solução ótima. Cada aresta do ótimo que Greedy não escolheu foi bloqueada por uma aresta escolhida anteriormente, pelo menos tão pesada. Cada aresta Greedy pode bloquear no máximo duas arestas do ótimo, uma por extremo. Portanto OPT ≤ 2·peso(Greedy), ou peso(Greedy) ≥ OPT/2.</p>
+<p>O caminho k,k+1,k mostra que a garantia é apertada: Greedy dá k+1 e o ótimo dá 2k. O quociente aproxima-se de 1/2 quando k cresce.</p>
+<h2>7. Path Growing: o significado das variáveis</h2>
+<p><code>adjacency[v]</code> guarda os IDs das arestas incidentes em v. Cada aresta aparece em duas listas, uma por extremo. <code>removed[v]</code> significa que v já foi processado. Não significa que esteja emparelhado no resultado final; esta marca serve para construir os caminhos.</p>
+<p><code>candidates[0]</code> e <code>candidates[1]</code> guardam A e B. <code>current</code> é o vértice atual, <code>next</code> o próximo vértice e <code>candidate</code> alterna entre 0 e 1.</p>
+<p>O ciclo externo tenta começar nos vértices 0,1,…,n−1. Se o início já estiver removido, não entra no ciclo interno. Em cada passo, marca o atual como processado e percorre as suas adjacências à procura da aresta mais pesada que leve a um vizinho não removido.</p>
+<p><code>best = graph.edges.size()</code> é um sentinela: um índice impossível, pois os índices válidos acabam um antes. Se não for substituído, não há próxima aresta e o caminho termina. Caso contrário, a aresta escolhida entra no candidato atual, o índice alterna e o percurso avança.</p>
+<p>Os empates mantêm a primeira aresta elegível da lista de adjacências, por ordem de entrada. O índice de candidato reinicia em zero em cada caminho. No fim, compara os dois candidatos globais e devolve o mais pesado. Em empate, devolve A. <code>std::move</code> permite transferir os dados desse resultado local.</p>
+<p><b>Validade:</b> arestas consecutivas vão para candidatos diferentes. No mesmo candidato, as arestas do caminho não partilham extremos. Como vértices removidos não são revisitados, os caminhos são simples e diferentes caminhos são disjuntos.</p>
+<p><b>Tempo:</b> cada vértice é processado uma vez e cada entrada de adjacência é examinada uma vez. A soma dos graus é 2m. Os ciclos aninhados não implicam O(nm). Construção e percurso custam O(n+m); a memória também é O(n+m).</p>
+<p><b>Garantia de metade:</b> atribui cada aresta ótima ao seu primeiro extremo processado. Nesse passo, a aresta selecionada para prolongar o caminho tem peso pelo menos igual ao dessa aresta ótima. Como arestas do ótimo não partilham vértices, os encargos vão para passos diferentes. A soma dos pesos selecionados para A e B é pelo menos OPT. O maior candidato tem pelo menos metade dessa soma.</p>
+<p><b>Limitação da versão atual:</b> a escolha global de A ou B pode abandonar uma aresta útil noutro componente. Com (0,1,1), (2,3,1), (3,4,100), devolve 100, enquanto é possível obter 101. O resultado pode nem ser maximal. A garantia de metade continua válida. Escolher o melhor candidato de cada caminho seria uma variante futura.</p>
+<h2>8. main.cpp e read_graph</h2>
+<p><code>read_graph</code> é um nome descritivo para uma função de leitura. Separá-la deixa <code>main</code> concentrar-se na sequência principal. Integrar tudo numa única função não simplificaria as responsabilidades.</p>
+<p>A leitura verifica: ficheiro acessível, cabeçalho válido com n e m não negativos, exatamente m arestas, extremos no intervalo, extremos diferentes, peso positivo e ausência de dados extra. Grafos vazios e vértices isolados são aceites. Laços são rejeitados. Arestas paralelas são aceites pelo executável, embora o gerador use grafos simples.</p>
+<p>O programa exige dois argumentos além do nome do executável. Depois lê o grafo, inicia <code>steady_clock</code>, chama o algoritmo, termina a medição e imprime JSON. A leitura do ficheiro fica fora da medição. A ordenação Greedy e a construção das adjacências Path Growing ficam dentro, porque fazem parte das respetivas funções.</p>
+<p>O tempo não inclui o arranque do processo, a geração do grafo nem a impressão. Nanossegundos são a unidade devolvida; não significam uma precisão física de um nanossegundo.</p>
+<p>O código de saída é 0 em sucesso, 2 para argumentos inválidos e 1 para uma exceção tratada. As exceções de leitura são intercetadas e apresentadas como mensagens curtas. A validação protege os algoritmos de índices inválidos.</p>
+<h2>9. O Python não substitui os algoritmos C++</h2>
+<p>Os métodos comparados estão em C++. O Python automatiza a experiência, verifica os resultados e calcula uma referência pequena. Essa separação permite comparar os mesmos dados e medir a chamada C++.</p>
+<p><code>benchmark.py</code> contém funções comuns:</p>
+<ul><li><code>write_graph</code>: grava uma entrada no formato esperado.</li><li><code>run_matching</code>: executa o C++ e interpreta a saída JSON.</li><li><code>validate_matching</code>: verifica IDs, ausência de vértices repetidos e soma dos pesos.</li><li><code>exact_weight</code>: calcula o ótimo para grafos pequenos.</li></ul>
+<p>O ficheiro preserva também a experiência inicial de 40 grafos, executada por <code>make benchmark</code>. O relatório atual usa a experiência de 310 instâncias de <code>run_experiments.py</code>. O segundo importa as funções comuns do primeiro; por isso ambos entram no ZIP. Não são dois ficheiros com o mesmo algoritmo duplicado.</p>
+<h2>10. A referência exata, passo a passo</h2>
+<p>Representamos os vértices ainda disponíveis por uma máscara de bits. Escolhemos o primeiro vértice u. Uma solução ótima ou deixa u livre, ou escolhe uma aresta (u,v) para algum vizinho disponível. Exploramos todas essas alternativas.</p>
+<pre>F(S) = máximo de:
+    F(S sem u)
+    peso(u,v) + F(S sem u e v), para cada vizinho v disponível
+F(vazio) = 0</pre>
+<p><code>lru_cache</code> guarda respostas para subconjuntos já resolvidos. Evita repetir os mesmos cálculos. Ainda assim, há até 2^n subconjuntos, e cada um pode examinar O(n) vizinhos em grafos simples. O limite é O(n·2^n) em tempo, com memória exponencial.</p>
+<p>É por isso que a experiência só calcula o ótimo nas entradas pequenas: n=10,14,18. Há 210 referências exatas. Não se conclui que o problema seja intratável: existem algoritmos exatos polinomiais, como métodos baseados em Blossom. Este verificador específico é que foi escolhido por ser pequeno e verificável.</p>
+<h2>11. Os 310 casos e o que realmente muda</h2>
+<table><tr><th>Grupo</th><th>Combinações</th><th>Total</th></tr><tr><td>Escalabilidade</td><td>5 tamanhos × 4 regimes × 5 seeds</td><td>100</td></tr><tr><td>Aleatórios pequenos</td><td>3 tamanhos × 3 densidades × 3 distribuições × 5 seeds</td><td>135</td></tr><tr><td>Estruturados</td><td>5 famílias × 3 distribuições × 5 seeds</td><td>75</td></tr></table>
+<p>Escalabilidade: n=128,256,512,1024,2048; densidades 0,02 e 0,15; ou m=2n e m=8n. Os pesos são uniformes em 1…100. Os regimes m=2n e m=8n têm graus médios 4 e 16, pois a soma dos graus é 2m.</p>
+<p>Aleatórios pequenos: n=10,14,18; densidades 0,15,0,5,0,9; pesos uniformes 1…100, pesos todos iguais a 10 ou pesos muito desiguais. Nesta última distribuição, cada aresta tem probabilidade 0,1 de pesar 1000 e, caso contrário, recebe peso uniforme entre 1 e 10.</p>
+<p>Estruturados: caminho, ciclo, estrela, componentes triangulares separados e uma família com dois vértices centrais com muitas ligações. A topologia mantém-se por família. Nos casos de pesos iguais, as seeds só mudam a ordem das arestas. Portanto são instâncias ordenadas, não 310 topologias independentes.</p>
+<p>A densidade é m dividido por n(n−1)/2. O número de arestas é arredondado, por isso densidade alvo e real podem diferir ligeiramente. O gerador evita laços e pares repetidos, ordena os pares antes de atribuir pesos e baralha a ordem final. O baralhamento permite observar os efeitos dos desempates.</p>
+<h2>12. Seeds, entradas e repetições são coisas diferentes</h2>
+<p>A seed principal é 20261201. Dela saem as seeds das instâncias. Com o mesmo código, seed e ambiente de geração compatível, conseguimos reproduzir a mesma entrada. Cada grafo recebe um hash SHA-256 para conferir a regeneração. Esse hash identifica os dados; não mede a sua qualidade.</p>
+<p>As cinco seeds por configuração representam entradas diferentes, ou ordens diferentes nas famílias fixas de pesos iguais. As sete repetições de tempo recebem exatamente a mesma entrada. O script valida cada resultado e verifica que o peso de um algoritmo não varia entre repetições.</p>
+<p>Cada entrada tem uma execução de aquecimento por algoritmo e sete execuções medidas. São 310×2×7=4340 execuções medidas, mais 620 de aquecimento. Cada execução C++ é um processo separado. O aquecimento não é uma garantia de controlo completo das caches ou da frequência do CPU.</p>
+<p>Repetir a experiência completa produz novas medições de tempo. O computador pode ter outra carga, frequência e estado de caches. Os valores do matching devem repetir-se para a mesma entrada; os tempos não têm de ser iguais.</p>
+<h2>13. Ler uma linha dos resultados</h2>
+<p>O JSON guarda o grupo, n, m, modelo, parâmetro de densidade/grau, distribuição, seed, hash e ótimo quando calculado. Por algoritmo guarda peso, sete durações, mediana e quociente relativo ao ótimo quando disponível.</p>
+<p>Exemplo real: n=128, m=163, densidade alvo 0,02, pesos uniformes. Greedy obteve peso 3096; Path Growing obteve 2745. O ótimo não foi calculado. Podemos afirmar que Greedy obteve maior peso neste caso; não podemos dizer qual é a percentagem do ótimo.</p>
+<p>Os sete tempos Greedy foram 5625,5666,5417,4875,5417,5167,4083 ns. Depois de ordenar, o quarto valor é a mediana: 5417 ns, ou 5,417 microssegundos. Para cada configuração, os gráficos de tempo usam a mediana das cinco medianas das instâncias. As barras vão do mínimo ao máximo dessas cinco medianas. Não são intervalos de confiança.</p>
+<h2>14. Resultados e conclusões que os dados permitem</h2>
+<p>Na amostra de n=2048 e densidade 0,15, as medianas agregadas foram 16,870 ms para Greedy e 4,954 ms para Path Growing: uma razão de cerca de 3,41. No regime m=2n, em n=2048, Greedy foi mais rápido: 0,165 ms contra 0,240 ms. A construção das adjacências tem custos de alocação e acesso à memória que podem pesar nos casos esparsos.</p>
+<p>Nos 135 aleatórios pequenos, Greedy teve maior peso em 60 casos, Path Growing em 27, e houve 48 empates. As médias peso/OPT foram, respetivamente: uniformes 0,951 e 0,907; iguais 0,920 e 0,931; muito desiguais 0,950 e 0,884. São médias da amostra; não são garantias universais.</p>
+<p>O resultado defensável é uma troca dependente da entrada: Path Growing pode poupar tempo em casos densos, enquanto Greedy muitas vezes obtém maior peso e continua competitivo em casos muito esparsos. Não há vencedor absoluto nas duas métricas.</p>
+<p>As limitações incluem um único computador, cinco seeds por configuração, entradas sintéticas, n até 2048 e ótimo apenas até 18. O espaço foi analisado teoricamente, não medido. O teste no Merlin continua pendente.</p>
+<h2>15. Como ler o relatório de cinco páginas</h2>
+<ol><li><b>Página 1:</b> problema, variante, escolha dos dois métodos, alternativas e exemplo. Acrescenta a distinção entre instância e repetição.</li><li><b>Página 2:</b> pseudocódigo, validade, garantias, custos e uma limitação concreta do Path Growing.</li><li><b>Página 3:</b> máquina, compilador, seeds, distribuições, medição e gráficos de tempo.</li><li><b>Página 4:</b> qualidade relativa ao ótimo, famílias estruturadas, comparação emparelhada e contraexemplos.</li><li><b>Página 5:</b> reprodução, validação, conclusões, limitações, assistência de IA e referências.</li></ol>
+<p>As experiências não provam uma complexidade assintótica nem a garantia para todas as entradas. A análise matemática trata dessas propriedades. As medições mostram o comportamento desta implementação nesta amostra e máquina.</p>
+<h2>16. O que eram os gráficos separados?</h2>
+<p>Existem quatro figuras de desenvolvimento: tempo com densidade fixa, tempo com m proporcional a n, qualidade por distribuição de pesos e qualidade por família estruturada. Cada figura tinha uma cópia SVG e outra PDF. SVG é um formato vetorial editável; PDF serve para visualizar/imprimir.</p>
+<p>Esses ficheiros eram exportações das mesmas figuras já incluídas no relatório. Não continham outras experiências nem outros dados. Mantivemo-los na pasta de desenvolvimento e retiramo-los do ZIP de entrega para evitar redundância.</p>
+<h2>17. O conteúdo exato do ZIP de entrega</h2>
+<pre>Projeto-GAL/
+  Makefile
+  README.md
+  src/main.cpp
+  src/matching.cpp
+  src/matching.hpp
+  docs/xcruzjo00.pdf
+  scripts/benchmark.py
+  scripts/run_experiments.py
+  tests/test_matching.py
+  tests/test_experiments.py
+  examples/weighted-path.txt
+  experiments/data/experiments.json</pre>
+<p>São 12 ficheiros. Os três C++ e o Makefile permitem compilar. O README explica como executar. O PDF apresenta o estudo. Os dois Python permitem repetir as experiências e validar os resultados. Os dois ficheiros de testes permitem conferir comportamentos importantes. O exemplo permite experimentar rapidamente. O JSON preserva as medições concretas citadas no relatório.</p>
+<p>A base “código + README + relatório” é correta, mas este é um trabalho experimental. O gerador e os resultados permitem ao docente conferir como se obtiveram os gráficos. Não se entregam 310 ficheiros de grafos: as seeds permitem recriá-los e o JSON guarda os resultados.</p>
+<p>O ZIP não contém PowerPoint, guião da defesa, este guia, pasta .git, executáveis compilados, cópias separadas das figuras, resumo derivado, gerador do PDF ou dependências do gerador do PDF. Essas ferramentas podem continuar na pasta de desenvolvimento sem fazerem parte da entrega.</p>
+<h2>18. Compilar, testar e repetir</h2>
+<pre>make
+make test
+./build/matching greedy examples/weighted-path.txt
+./build/matching path-growing examples/weighted-path.txt
+python3 scripts/run_experiments.py --output experiments/data/rerun.json</pre>
+<p>A experiência gravada em <code>experiments.json</code> deve ser preservada; a opção <code>--output</code> acima grava a nova experiência noutro ficheiro. O ZIP requer C++17, Make e Python 3.7 ou posterior. Não requer bibliotecas de gráficos para executar os algoritmos e testes.</p>
+<p>No Mac revisto, o SDK predefinido falhou no linker. A compilação funcionou ao selecionar explicitamente o SDK 26.5 já instalado. Isso é uma configuração local do Mac. No Merlin, o ponto de partida é <code>make CXX=g++</code> e <code>make test</code>, ainda por confirmar.</p>
+<h2>19. O que os oito testes verificam?</h2>
+<ul><li>Exemplo 4–7–4 com resultados 7 e 8.</li><li>Grafo vazio e vértices isolados.</li><li>Soma de pesos superior a 32 bits.</li><li>Grafos pequenos aleatórios comparados com o ótimo.</li><li>Rejeição de laço.</li><li>Seeds reproduzíveis, grafos simples e número de instâncias.</li><li>Referência exata conferida por enumeração independente de subconjuntos de arestas em 12 casos.</li><li>Contraexemplos conhecidos, ciclo ímpar e arestas paralelas.</li></ul>
+<p>Os testes aumentam a confiança em casos concretos. Não equivalem a uma prova de correção para todas as entradas.</p>
+<h2>20. O que foi revisto no estilo do código?</h2>
+<p>Os comentários ficaram curtos e em inglês. Retiraram-se comentários de fecho de namespace e reduziram-se descrições repetidas. As mensagens de erro de leitura ficaram mais curtas. Foram mantidos os cabeçalhos dos autores, as verificações de entrada, os nomes dos algoritmos e a função read_graph. Os algoritmos e o desenho da experiência foram preservados.</p>
+<p>Um nome descritivo, um teste de argumentos ou uma função de leitura não permite identificar o autor de código. O que importa na defesa é explicar a responsabilidade de cada parte, os invariantes e as escolhas. O relatório contém uma declaração da assistência efetivamente utilizada.</p>
+<h2>21. Perguntas para treinar em voz alta</h2>
+<details><summary>Por que escolheram estes dois algoritmos?</summary><p>Resolvem a mesma variante e têm a mesma garantia, mas um usa ordenação global e o outro percorre caminhos em tempo linear. Isso permite estudar tempo e qualidade com uma comparação focada.</p></details>
+<details><summary>Por que só se aceitam dois nomes na linha de comandos?</summary><p>São os dois métodos implementados. O argumento seleciona qual executar e a verificação deteta erros de escrita.</p></details>
+<details><summary>Por que separar read_graph de main?</summary><p>A leitura e validação ficam numa função, e main controla argumentos, medição e saída. Essa separação torna o fluxo mais fácil de seguir.</p></details>
+<details><summary>Sete runs têm resultados diferentes?</summary><p>No mesmo grafo e algoritmo, o matching e peso devem manter-se. O tempo varia. Outra seed pode criar outra entrada e levar a outra solução.</p></details>
+<details><summary>310 instâncias significam 310 topologias diferentes?</summary><p>Não. Nas famílias estruturadas a topologia é fixa; com pesos iguais varia apenas a ordem. O relatório esclarece esta limitação.</p></details>
+<details><summary>Linear significa mais rápido em todos os testes?</summary><p>Não. O limite assintótico é em n+m. Constantes, alocações e dimensão influenciam o tempo medido.</p></details>
+<details><summary>Por que não calcularam o ótimo nos grafos grandes?</summary><p>O verificador escolhido usa subconjuntos e é exponencial. Há métodos exatos polinomiais, mas não foram implementados nesta comparação.</p></details>
+<details><summary>O que faria a seguir?</summary><p>Testaria no Merlin e noutro hardware, aumentaria seeds e famílias e avaliaria a escolha do melhor candidato separadamente por caminho.</p></details>
+<h2>22. Assistência e limites da preparação</h2>
+<p>Codex ajudou na base inicial e na elaboração de código experimental, testes, figuras, texto e apresentação. O Python gerou as entradas seguindo regras, e os resultados vieram de execuções reais. Os testes e verificações descritos foram efetivamente realizados. Essa verificação não substitui a leitura e compreensão dos autores.</p>
+<p>A versão atual do código e do ZIP passou os oito testes localmente. A execução no Merlin não está confirmada e não foi feita qualquer submissão. As revisões recentes ainda não foram enviadas para o GitHub.</p>
+<p>Referências principais: <a href="https://www.or.uni-bonn.de/~hougardy/paper/maxmatch.pdf">Drake e Hougardy, Path Growing</a>; <a href="https://www.or.uni-bonn.de/~hougardy/paper/LinAlg.pdf">Hougardy, secção 2.2</a>. A bibliografia completa está no relatório.</p>
+<h2>23. Código atual com números de linha</h2>
+<p>Expande os ficheiros para acompanhar a implementação. Este anexo pertence só ao guia de estudo.</p>
+<details><summary>src/matching.hpp</summary><pre>  1 // Authors: João Cruz and Tiago Santos.
+  2 #ifndef GAL_MATCHING_HPP
+  3 #define GAL_MATCHING_HPP
+  4 
+  5 #include &lt;cstddef&gt;
+  6 #include &lt;cstdint&gt;
+  7 #include &lt;vector&gt;
+  8 
+  9 namespace gal {
+ 10 
+ 11 struct Edge {
+ 12     int u;
+ 13     int v;
+ 14     int weight;
+ 15 };
+ 16 
+ 17 struct Graph {
+ 18     int vertex_count;
+ 19     std::vector&lt;Edge&gt; edges;
+ 20 };
+ 21 
+ 22 struct Matching {
+ 23     std::int64_t weight = 0;
+ 24     std::vector&lt;std::size_t&gt; edge_ids;
+ 25 };
+ 26 
+ 27 Matching greedy(const Graph&amp; graph);
+ 28 Matching path_growing(const Graph&amp; graph);
+ 29 
+ 30 }
+ 31 
+ 32 #endif</pre></details><details><summary>src/matching.cpp</summary><pre>  1 // Authors: João Cruz and Tiago Santos.
+  2 #include &quot;matching.hpp&quot;
+  3 
+  4 #include &lt;algorithm&gt;
+  5 #include &lt;numeric&gt;
+  6 #include &lt;utility&gt;
+  7 
+  8 namespace gal {
+  9 
+ 10 Matching greedy(const Graph&amp; graph) {
+ 11     std::vector&lt;std::size_t&gt; order(graph.edges.size());
+ 12     std::iota(order.begin(), order.end(), std::size_t{0});
+ 13     std::sort(order.begin(), order.end(), [&amp;graph](std::size_t a, std::size_t b) {
+ 14         if (graph.edges[a].weight != graph.edges[b].weight) {
+ 15             return graph.edges[a].weight &gt; graph.edges[b].weight;
+ 16         }
+ 17         return a &lt; b;
+ 18     });
+ 19 
+ 20     Matching result;
+ 21     std::vector&lt;bool&gt; used(graph.vertex_count, false);
+ 22     for (const auto id : order) {
+ 23         const auto&amp; edge = graph.edges[id];
+ 24         if (used[edge.u] || used[edge.v]) {
+ 25             continue;
+ 26         }
+ 27         used[edge.u] = true;
+ 28         used[edge.v] = true;
+ 29         result.weight += edge.weight;
+ 30         result.edge_ids.push_back(id);
+ 31     }
+ 32     return result;
+ 33 }
+ 34 
+ 35 Matching path_growing(const Graph&amp; graph) {
+ 36     std::vector&lt;std::vector&lt;std::size_t&gt;&gt; adjacency(graph.vertex_count);
+ 37     for (std::size_t id = 0; id &lt; graph.edges.size(); ++id) {
+ 38         const auto&amp; edge = graph.edges[id];
+ 39         adjacency[edge.u].push_back(id);
+ 40         adjacency[edge.v].push_back(id);
+ 41     }
+ 42 
+ 43     std::vector&lt;bool&gt; removed(graph.vertex_count, false);
+ 44     Matching candidates[2];
+ 45     for (int start = 0; start &lt; graph.vertex_count; ++start) {
+ 46         int current = start;
+ 47         int candidate = 0;
+ 48         while (!removed[current]) {
+ 49             // A vertex is processed once.
+ 50             removed[current] = true;
+ 51             auto best = graph.edges.size();
+ 52             int next = current;
+ 53             for (const auto id : adjacency[current]) {
+ 54                 const auto&amp; edge = graph.edges[id];
+ 55                 const int neighbour = edge.u == current ? edge.v : edge.u;
+ 56                 if (!removed[neighbour] &amp;&amp;
+ 57                     (best == graph.edges.size() || edge.weight &gt; graph.edges[best].weight)) {
+ 58                     best = id;
+ 59                     next = neighbour;
+ 60                 }
+ 61             }
+ 62             if (best == graph.edges.size()) {
+ 63                 break;
+ 64             }
+ 65 
+ 66             candidates[candidate].weight += graph.edges[best].weight;
+ 67             candidates[candidate].edge_ids.push_back(best);
+ 68             candidate = 1 - candidate;
+ 69             current = next;
+ 70         }
+ 71     }
+ 72 
+ 73     const int heavier = candidates[1].weight &gt; candidates[0].weight ? 1 : 0;
+ 74     return std::move(candidates[heavier]);
+ 75 }
+ 76 
+ 77 }</pre></details><details><summary>src/main.cpp</summary><pre>  1 // Authors: João Cruz and Tiago Santos.
+  2 #include &quot;matching.hpp&quot;
+  3 
+  4 #include &lt;chrono&gt;
+  5 #include &lt;fstream&gt;
+  6 #include &lt;iostream&gt;
+  7 #include &lt;stdexcept&gt;
+  8 #include &lt;string&gt;
+  9 
+ 10 namespace {
+ 11 
+ 12 gal::Graph read_graph(const char* path) {
+ 13     std::ifstream input(path);
+ 14     if (!input) {
+ 15         throw std::runtime_error(std::string(&quot;cannot open &quot;) + path);
+ 16     }
+ 17 
+ 18     int vertices = 0;
+ 19     int edge_count = 0;
+ 20     if (!(input &gt;&gt; vertices &gt;&gt; edge_count) || vertices &lt; 0 || edge_count &lt; 0) {
+ 21         throw std::runtime_error(&quot;invalid graph header&quot;);
+ 22     }
+ 23 
+ 24     gal::Graph graph{vertices, {}};
+ 25     for (int i = 0; i &lt; edge_count; ++i) {
+ 26         gal::Edge edge{};
+ 27         if (!(input &gt;&gt; edge.u &gt;&gt; edge.v &gt;&gt; edge.weight) ||
+ 28             edge.u &lt; 0 || edge.u &gt;= vertices || edge.v &lt; 0 || edge.v &gt;= vertices ||
+ 29             edge.u == edge.v || edge.weight &lt;= 0) {
+ 30             throw std::runtime_error(&quot;invalid edge at position &quot; + std::to_string(i + 1));
+ 31         }
+ 32         graph.edges.push_back(edge);
+ 33     }
+ 34     input &gt;&gt; std::ws;
+ 35     if (!input.eof()) {
+ 36         throw std::runtime_error(&quot;extra data after the last edge&quot;);
+ 37     }
+ 38     return graph;
+ 39 }
+ 40 
+ 41 }
+ 42 
+ 43 int main(int argc, char* argv[]) {
+ 44     if (argc != 3) {
+ 45         std::cerr &lt;&lt; &quot;Usage: &quot; &lt;&lt; argv[0] &lt;&lt; &quot; {greedy|path-growing} GRAPH_FILE\n&quot;;
+ 46         return 2;
+ 47     }
+ 48 
+ 49     const std::string algorithm = argv[1];
+ 50     if (algorithm != &quot;greedy&quot; &amp;&amp; algorithm != &quot;path-growing&quot;) {
+ 51         std::cerr &lt;&lt; &quot;Unknown algorithm: &quot; &lt;&lt; algorithm &lt;&lt; &#x27;\n&#x27;;
+ 52         return 2;
+ 53     }
+ 54 
+ 55     try {
+ 56         const auto graph = read_graph(argv[2]);
+ 57         const auto start = std::chrono::steady_clock::now();
+ 58         const auto result = algorithm == &quot;greedy&quot; ? gal::greedy(graph) : gal::path_growing(graph);
+ 59         const auto elapsed = std::chrono::duration_cast&lt;std::chrono::nanoseconds&gt;(
+ 60             std::chrono::steady_clock::now() - start);
+ 61 
+ 62         std::cout &lt;&lt; &quot;{\&quot;weight\&quot;:&quot; &lt;&lt; result.weight &lt;&lt; &quot;,\&quot;elapsed_ns\&quot;:&quot; &lt;&lt; elapsed.count()
+ 63                   &lt;&lt; &quot;,\&quot;edge_ids\&quot;:[&quot;;
+ 64         for (std::size_t i = 0; i &lt; result.edge_ids.size(); ++i) {
+ 65             if (i != 0) {
+ 66                 std::cout &lt;&lt; &#x27;,&#x27;;
+ 67             }
+ 68             std::cout &lt;&lt; result.edge_ids[i];
+ 69         }
+ 70         std::cout &lt;&lt; &quot;]}\n&quot;;
+ 71     } catch (const std::exception&amp; error) {
+ 72         std::cerr &lt;&lt; error.what() &lt;&lt; &#x27;\n&#x27;;
+ 73         return 1;
+ 74     }
+ 75 }</pre></details><details><summary>scripts/benchmark.py</summary><pre>  1 # Authors: João Cruz and Tiago Santos.
+  2 &quot;&quot;&quot;Graph input, validation and benchmark helpers.&quot;&quot;&quot;
+  3 
+  4 import argparse
+  5 import csv
+  6 import itertools
+  7 import json
+  8 import random
+  9 import statistics
+ 10 import subprocess
+ 11 import tempfile
+ 12 from functools import lru_cache
+ 13 from pathlib import Path
+ 14 
+ 15 
+ 16 ALGORITHMS = (&quot;greedy&quot;, &quot;path-growing&quot;)
+ 17 ROOT = Path(__file__).resolve().parents[1]
+ 18 BINARY = ROOT / &quot;build&quot; / &quot;matching&quot;
+ 19 CSV_FIELDS = (
+ 20     &quot;vertices&quot;, &quot;edges&quot;, &quot;target_density&quot;, &quot;seed&quot;, &quot;algorithm&quot;, &quot;repeats&quot;,
+ 21     &quot;median_ns&quot;, &quot;weight&quot;, &quot;optimal_weight&quot;, &quot;fraction_of_optimum&quot;,
+ 22 )
+ 23 
+ 24 
+ 25 def write_graph(path, vertices, edges):
+ 26     with path.open(&quot;w&quot;) as file:
+ 27         file.write(f&quot;{vertices} {len(edges)}\n&quot;)
+ 28         for u, v, weight in edges:
+ 29             file.write(f&quot;{u} {v} {weight}\n&quot;)
+ 30 
+ 31 
+ 32 def run_matching(algorithm, path):
+ 33     output = subprocess.run(
+ 34         [str(BINARY), algorithm, str(path)], check=True, capture_output=True, text=True,
+ 35     )
+ 36     return json.loads(output.stdout)
+ 37 
+ 38 
+ 39 def validate_matching(result, edges):
+ 40     used = set()
+ 41     weight = 0
+ 42     for edge_id in result[&quot;edge_ids&quot;]:
+ 43         if not 0 &lt;= edge_id &lt; len(edges):
+ 44             raise ValueError(f&quot;invalid edge ID: {edge_id}&quot;)
+ 45         u, v, value = edges[edge_id]
+ 46         if u in used or v in used:
+ 47             raise ValueError(&quot;two selected edges share a vertex&quot;)
+ 48         used.update((u, v))
+ 49         weight += value
+ 50     if weight != result[&quot;weight&quot;]:
+ 51         raise ValueError(f&quot;expected matching weight {weight}, got {result[&#x27;weight&#x27;]}&quot;)
+ 52 
+ 53 
+ 54 def exact_weight(vertices, edges):
+ 55     &quot;&quot;&quot;Exact weight for small graphs.&quot;&quot;&quot;
+ 56     adjacency = [[] for _ in range(vertices)]
+ 57     for u, v, weight in edges:
+ 58         adjacency[u].append((v, weight))
+ 59         adjacency[v].append((u, weight))
+ 60 
+ 61     @lru_cache(maxsize=None)
+ 62     def best(remaining):
+ 63         if not remaining:
+ 64             return 0
+ 65         first_bit = remaining &amp; -remaining
+ 66         u = first_bit.bit_length() - 1
+ 67         without_u = remaining ^ first_bit
+ 68         optimum = best(without_u)
+ 69         for v, weight in adjacency[u]:
+ 70             partner_bit = 1 &lt;&lt; v
+ 71             if without_u &amp; partner_bit:
+ 72                 optimum = max(optimum, weight + best(without_u ^ partner_bit))
+ 73         return optimum
+ 74 
+ 75     return best((1 &lt;&lt; vertices) - 1)
+ 76 
+ 77 
+ 78 def benchmark(args):
+ 79     with tempfile.TemporaryDirectory() as directory:
+ 80         graph_path = Path(directory) / &quot;graph.txt&quot;
+ 81         graph_seeds = random.Random(args.seed)
+ 82         for vertices in args.sizes:
+ 83             possible_edges = list(itertools.combinations(range(vertices), 2))
+ 84             for density in args.densities:
+ 85                 edge_count = round(density * len(possible_edges))
+ 86                 for _ in range(args.instances):
+ 87                     seed = graph_seeds.getrandbits(32)
+ 88                     rng = random.Random(seed)
+ 89                     pairs = rng.sample(possible_edges, edge_count)
+ 90                     edges = [(u, v, rng.randint(1, 100)) for u, v in pairs]
+ 91                     write_graph(graph_path, vertices, edges)
+ 92                     optimum = exact_weight(vertices, edges) if vertices &lt;= 20 else None
+ 93                     for algorithm in ALGORITHMS:
+ 94                         timings = []
+ 95                         for _ in range(args.repeats):
+ 96                             result = run_matching(algorithm, graph_path)
+ 97                             validate_matching(result, edges)
+ 98                             timings.append(result[&quot;elapsed_ns&quot;])
+ 99                         weight = result[&quot;weight&quot;]
+100                         yield (
+101                             vertices, edge_count, density, seed, algorithm, args.repeats,
+102                             statistics.median(timings), weight, optimum,
+103                             weight / optimum if optimum else None,
+104                         )
+105 
+106 
+107 def main():
+108     parser = argparse.ArgumentParser(description=__doc__)
+109     parser.add_argument(&quot;--sizes&quot;, nargs=&quot;+&quot;, type=int, default=[16, 128, 512, 1024])
+110     parser.add_argument(&quot;--densities&quot;, nargs=&quot;+&quot;, type=float, default=[0.02, 0.15])
+111     parser.add_argument(&quot;--instances&quot;, type=int, default=5)
+112     parser.add_argument(&quot;--repeats&quot;, type=int, default=5)
+113     parser.add_argument(&quot;--seed&quot;, type=int, default=10)
+114     parser.add_argument(&quot;--output&quot;, type=Path, default=ROOT / &quot;results&quot; / &quot;benchmark.csv&quot;)
+115     args = parser.parse_args()
+116     if min(args.sizes) &lt; 2 or not all(0 &lt; density &lt;= 1 for density in args.densities):
+117         parser.error(&quot;sizes must be at least 2 and densities must be in (0, 1]&quot;)
+118     if min(args.instances, args.repeats) &lt; 1:
+119         parser.error(&quot;instances and repeats must be positive&quot;)
+120 
+121     rows = list(benchmark(args))
+122     args.output.parent.mkdir(parents=True, exist_ok=True)
+123     with args.output.open(&quot;w&quot;, newline=&quot;&quot;) as file:
+124         writer = csv.writer(file)
+125         writer.writerow(CSV_FIELDS)
+126         writer.writerows(rows)
+127     print(f&quot;Wrote {len(rows)} measurements to {args.output}&quot;)
+128 
+129 
+130 if __name__ == &quot;__main__&quot;:
+131     main()</pre></details><details><summary>scripts/run_experiments.py</summary><pre>  1 #!/usr/bin/env python3
+  2 # Authors: João Cruz and Tiago Santos.
+  3 &quot;&quot;&quot;Run the matching experiments.&quot;&quot;&quot;
+  4 import argparse, hashlib, json, os, platform, random, statistics, subprocess, sys, tempfile
+  5 from pathlib import Path
+  6 from datetime import datetime, timezone
+  7 ROOT=Path(__file__).resolve().parents[1]
+  8 sys.path.insert(0,str(ROOT))
+  9 from scripts.benchmark import ALGORITHMS, exact_weight, run_matching, validate_matching, write_graph
+ 10 
+ 11 
+ 12 def make_graph(n, model, parameter, distribution, seed):
+ 13     rng=random.Random(seed)
+ 14     if model==&#x27;random&#x27;:
+ 15         total=n*(n-1)//2
+ 16         count=round(parameter*total)
+ 17         pairs=set()
+ 18         # Sample unique vertex pairs.
+ 19         while len(pairs)&lt;count:
+ 20             u,v=rng.sample(range(n),2)
+ 21             pairs.add((min(u,v),max(u,v)))
+ 22         pairs=sorted(pairs)
+ 23     elif model==&#x27;sparse&#x27;:
+ 24         count=min(round(parameter*n/2),n*(n-1)//2)
+ 25         pairs=set()
+ 26         while len(pairs)&lt;count:
+ 27             u,v=rng.sample(range(n),2); pairs.add((min(u,v),max(u,v)))
+ 28         pairs=sorted(pairs)
+ 29     elif model==&#x27;path&#x27;: pairs=[(u,u+1) for u in range(n-1)]
+ 30     elif model==&#x27;cycle&#x27;: pairs=[(u,u+1) for u in range(n-1)]+[(0,n-1)]
+ 31     elif model==&#x27;star&#x27;: pairs=[(0,v) for v in range(1,n)]
+ 32     elif model==&#x27;disconnected&#x27;:
+ 33         pairs=[(u,v) for u in range(n) for v in range(u+1,n) if u//3==v//3]
+ 34     elif model==&#x27;hub&#x27;:
+ 35         pairs=[(u,v) for u in range(n) for v in range(u+1,n) if u&lt;2 or v==u+1]
+ 36     else: raise ValueError(model)
+ 37     def weight():
+ 38         if distribution==&#x27;uniform&#x27;: return rng.randint(1,100)
+ 39         if distribution==&#x27;equal&#x27;: return 10
+ 40         return 1000 if rng.random()&lt;.1 else rng.randint(1,10)
+ 41     edges=[(u,v,weight()) for u,v in pairs]
+ 42     rng.shuffle(edges)  # Input order breaks weight ties.
+ 43     return edges
+ 44 
+ 45 
+ 46 def instances():
+ 47     seed_rng=random.Random(20261201)
+ 48     for n in [128,256,512,1024,2048]:
+ 49         for model,p in [(&#x27;random&#x27;,.02),(&#x27;random&#x27;,.15),(&#x27;sparse&#x27;,4),(&#x27;sparse&#x27;,16)]:
+ 50             for k in range(5):
+ 51                 yield dict(suite=&#x27;scaling&#x27;,n=n,model=model,parameter=p,distribution=&#x27;uniform&#x27;,seed=seed_rng.getrandbits(32))
+ 52     for n in [10,14,18]:
+ 53         for p in [.15,.5,.9]:
+ 54             for distribution in [&#x27;uniform&#x27;,&#x27;equal&#x27;,&#x27;skewed&#x27;]:
+ 55                 for k in range(5):
+ 56                     yield dict(suite=&#x27;quality&#x27;,n=n,model=&#x27;random&#x27;,parameter=p,distribution=distribution,seed=seed_rng.getrandbits(32))
+ 57     for model in [&#x27;path&#x27;,&#x27;cycle&#x27;,&#x27;star&#x27;,&#x27;disconnected&#x27;,&#x27;hub&#x27;]:
+ 58         for distribution in [&#x27;uniform&#x27;,&#x27;equal&#x27;,&#x27;skewed&#x27;]:
+ 59             for k in range(5):
+ 60                 yield dict(suite=&#x27;structured&#x27;,n=18,model=model,parameter=0,distribution=distribution,seed=seed_rng.getrandbits(32))
+ 61 
+ 62 
+ 63 def environment():
+ 64     cpu=platform.machine(); memory=&#x27;not available&#x27;
+ 65     try:
+ 66         p=subprocess.run([&#x27;/usr/sbin/system_profiler&#x27;,&#x27;SPHardwareDataType&#x27;,&#x27;-json&#x27;],capture_output=True,text=True,timeout=20)
+ 67         h=json.loads(p.stdout)[&#x27;SPHardwareDataType&#x27;][0]
+ 68         cpu=h.get(&#x27;chip_type&#x27;,h.get(&#x27;cpu_type&#x27;,cpu)); memory=h.get(&#x27;physical_memory&#x27;,memory)
+ 69     except (OSError,ValueError,KeyError,subprocess.TimeoutExpired): pass
+ 70     return dict(timestamp_utc=datetime.now(timezone.utc).isoformat(),os=platform.platform(),cpu=cpu,memory=memory,
+ 71                 python=sys.version.split()[0],compiler=subprocess.run([os.environ.get(&#x27;CXX&#x27;,&#x27;c++&#x27;),&#x27;--version&#x27;],capture_output=True,text=True).stdout.splitlines()[0],
+ 72                 compile_flags=&#x27;-O2 -Wall -Wextra -Wpedantic -std=c++17&#x27;,sdk=os.environ.get(&#x27;GALE_SDK&#x27;,&#x27;platform default&#x27;),
+ 73                 source_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/&#x27;src&#x27;).glob(&#x27;*&#x27;))})
+ 74 
+ 75 
+ 76 def main():
+ 77     parser=argparse.ArgumentParser(description=__doc__)
+ 78     parser.add_argument(&#x27;--output&#x27;,type=Path,default=ROOT/&#x27;experiments/data/experiments.json&#x27;)
+ 79     parser.add_argument(&#x27;--repeats&#x27;,type=int,default=7)
+ 80     args=parser.parse_args()
+ 81     if args.repeats&lt;1: parser.error(&#x27;repeats must be positive&#x27;)
+ 82     results=[]
+ 83     with tempfile.TemporaryDirectory() as td:
+ 84         path=Path(td)/&#x27;graph.txt&#x27;
+ 85         for index,spec in enumerate(instances()):
+ 86             edges=make_graph(spec[&#x27;n&#x27;],spec[&#x27;model&#x27;],spec[&#x27;parameter&#x27;],spec[&#x27;distribution&#x27;],spec[&#x27;seed&#x27;])
+ 87             write_graph(path,spec[&#x27;n&#x27;],edges)
+ 88             optimum=exact_weight(spec[&#x27;n&#x27;],edges) if spec[&#x27;n&#x27;]&lt;=20 else None
+ 89             record=dict(spec,edges=len(edges),graph_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),optimum=optimum,algorithms={})
+ 90             for algorithm in ALGORITHMS: validate_matching(run_matching(algorithm,path),edges)
+ 91             timings={a:[] for a in ALGORITHMS}; answers={}
+ 92             # Alternate the execution order.
+ 93             for repeat in range(args.repeats):
+ 94                 order=ALGORITHMS if (index+repeat)%2==0 else tuple(reversed(ALGORITHMS))
+ 95                 for algorithm in order:
+ 96                     r=run_matching(algorithm,path); validate_matching(r,edges)
+ 97                     if optimum is not None: assert r[&#x27;weight&#x27;]&lt;=optimum and 2*r[&#x27;weight&#x27;]&gt;=optimum
+ 98                     if algorithm in answers: assert answers[algorithm]==r[&#x27;weight&#x27;]
+ 99                     answers[algorithm]=r[&#x27;weight&#x27;]; timings[algorithm].append(r[&#x27;elapsed_ns&#x27;])
+100             for a in ALGORITHMS:
+101                 record[&#x27;algorithms&#x27;][a]=dict(weight=answers[a],raw_ns=timings[a],median_ns=statistics.median(timings[a]),fraction_of_optimum=answers[a]/optimum if optimum else None)
+102             results.append(record)
+103             if (index+1)%25==0: print(&#x27;Measured&#x27;,index+1,&#x27;graphs&#x27;,flush=True)
+104     document=dict(schema=1,protocol=dict(master_seed=20261201,repeats=args.repeats,warmups=1,ordering=&#x27;alternating per graph and repetition&#x27;,timer=&#x27;C++ algorithm call only&#x27;),environment=environment(),graphs=results)
+105     args.output.parent.mkdir(parents=True,exist_ok=True)
+106     header=json.dumps({k:v for k,v in document.items() if k!=&#x27;graphs&#x27;},indent=2)
+107     payload=header[:-2]+&#x27;,\n  \&quot;graphs\&quot;: [\n&#x27;+&#x27;,\n&#x27;.join(&#x27;    &#x27;+json.dumps(g,separators=(&#x27;,&#x27;,&#x27;:&#x27;)) for g in results)+&#x27;\n  ]\n}\n&#x27;
+108     args.output.write_text(payload)
+109     print(&#x27;Saved&#x27;,len(results),&#x27;graphs to&#x27;,args.output)
+110 
+111 if __name__==&#x27;__main__&#x27;: main()</pre></details><details><summary>tests/test_matching.py</summary><pre>  1 # Authors: João Cruz and Tiago Santos.
+  2 
+  3 import itertools
+  4 import random
+  5 import subprocess
+  6 import tempfile
+  7 import unittest
+  8 from pathlib import Path
+  9 
+ 10 from scripts.benchmark import (
+ 11     ALGORITHMS, BINARY, exact_weight, run_matching, validate_matching, write_graph,
+ 12 )
+ 13 
+ 14 
+ 15 class MatchingTests(unittest.TestCase):
+ 16     def solve(self, algorithm, vertices, edges):
+ 17         with tempfile.TemporaryDirectory() as directory:
+ 18             path = Path(directory) / &quot;test.txt&quot;
+ 19             write_graph(path, vertices, edges)
+ 20             result = run_matching(algorithm, path)
+ 21         validate_matching(result, edges)
+ 22         return result[&quot;weight&quot;]
+ 23 
+ 24     def test_weighted_path(self):
+ 25         edges = [(0, 1, 4), (1, 2, 7), (2, 3, 4)]
+ 26         self.assertEqual(self.solve(&quot;greedy&quot;, 4, edges), 7)
+ 27         self.assertEqual(self.solve(&quot;path-growing&quot;, 4, edges), 8)
+ 28 
+ 29     def test_empty_graph_and_isolated_vertices(self):
+ 30         for algorithm in ALGORITHMS:
+ 31             self.assertEqual(self.solve(algorithm, 0, []), 0)
+ 32             self.assertEqual(self.solve(algorithm, 5, []), 0)
+ 33 
+ 34     def test_large_weight_sum(self):
+ 35         edges = [(0, 1, 2_000_000_000), (2, 3, 2_000_000_000)]
+ 36         for algorithm in ALGORITHMS:
+ 37             self.assertEqual(self.solve(algorithm, 4, edges), 4_000_000_000)
+ 38 
+ 39     def test_small_random_graphs_against_exact_solver(self):
+ 40         pairs = list(itertools.combinations(range(8), 2))
+ 41         for seed in range(20):
+ 42             rng = random.Random(seed)
+ 43             edges = [(u, v, rng.randint(1, 20)) for u, v in rng.sample(pairs, 12)]
+ 44             optimum = exact_weight(8, edges)
+ 45             for algorithm in ALGORITHMS:
+ 46                 with self.subTest(seed=seed, algorithm=algorithm):
+ 47                     weight = self.solve(algorithm, 8, edges)
+ 48                     self.assertLessEqual(weight, optimum)
+ 49                     self.assertGreaterEqual(2 * weight, optimum)
+ 50 
+ 51     def test_rejects_self_loop(self):
+ 52         with tempfile.TemporaryDirectory() as directory:
+ 53             path = Path(directory) / &quot;bad.txt&quot;
+ 54             write_graph(path, 2, [(0, 0, 1)])
+ 55             result = subprocess.run(
+ 56                 [str(BINARY), &quot;greedy&quot;, str(path)], capture_output=True, text=True,
+ 57             )
+ 58         self.assertEqual(result.returncode, 1)
+ 59         self.assertIn(&quot;invalid edge&quot;, result.stderr)
+ 60 
+ 61 
+ 62 if __name__ == &quot;__main__&quot;:
+ 63     unittest.main()</pre></details><details><summary>tests/test_experiments.py</summary><pre>  1 # Authors: João Cruz and Tiago Santos.
+  2 import itertools, random, tempfile, unittest
+  3 from pathlib import Path
+  4 from scripts.run_experiments import make_graph, instances
+  5 from scripts.benchmark import ALGORITHMS, exact_weight, run_matching, validate_matching, write_graph
+  6 
+  7 class ExperimentTests(unittest.TestCase):
+  8     def test_seed_and_simple_graph_contract(self):
+  9         for model,p in [(&#x27;random&#x27;,.5),(&#x27;sparse&#x27;,4),(&#x27;path&#x27;,0),(&#x27;cycle&#x27;,0),(&#x27;star&#x27;,0),(&#x27;hub&#x27;,0),(&#x27;disconnected&#x27;,0)]:
+ 10             for dist in [&#x27;uniform&#x27;,&#x27;equal&#x27;,&#x27;skewed&#x27;]:
+ 11                 edges=make_graph(18,model,p,dist,321)
+ 12                 self.assertEqual(edges,make_graph(18,model,p,dist,321))
+ 13                 self.assertEqual(len(edges),len({(u,v) for u,v,w in edges}))
+ 14                 self.assertTrue(all(0&lt;=u&lt;v&lt;18 and w&gt;0 for u,v,w in edges))
+ 15         self.assertEqual(len(list(instances())),310)
+ 16         self.assertEqual(len(make_graph(128,&#x27;sparse&#x27;,4,&#x27;uniform&#x27;,0)),256)
+ 17 
+ 18     def test_exact_reference_against_edge_subset_enumeration(self):
+ 19         rng=random.Random(921)
+ 20         for _ in range(12):
+ 21             edges=[(u,v,rng.randint(1,20)) for u,v in rng.sample(list(itertools.combinations(range(7),2)),9)]
+ 22             optimum=0
+ 23             for mask in range(1&lt;&lt;len(edges)):
+ 24                 selected=[e for i,e in enumerate(edges) if mask&amp;(1&lt;&lt;i)]
+ 25                 endpoints=[v for u,v,w in selected for v in (u,v)]
+ 26                 if len(endpoints)==len(set(endpoints)):
+ 27                     optimum=max(optimum,sum(w for u,v,w in selected))
+ 28             self.assertEqual(exact_weight(7,edges),optimum)
+ 29 
+ 30     def test_known_counterexamples_and_general_graphs(self):
+ 31         cases=[(4,[(0,1,100),(1,2,101),(2,3,100)],(101,200)),
+ 32                (5,[(0,1,1),(2,3,1),(3,4,100)],(101,100)),
+ 33                (3,[(0,1,5),(1,2,6),(0,2,7)],(7,7)),
+ 34                (2,[(0,1,3),(0,1,9)],(9,9))]
+ 35         with tempfile.TemporaryDirectory() as td:
+ 36             path=Path(td)/&#x27;graph.txt&#x27;
+ 37             for n,edges,expected in cases:
+ 38                 write_graph(path,n,edges)
+ 39                 for a,w in zip(ALGORITHMS,expected):
+ 40                     result=run_matching(a,path); validate_matching(result,edges)
+ 41                     self.assertEqual(result[&#x27;weight&#x27;],w)
+ 42                     self.assertGreaterEqual(2*w,exact_weight(n,edges))
+ 43 
+ 44 if __name__==&#x27;__main__&#x27;: unittest.main()</pre></details></main></html>

@@ -1,5 +1,4 @@
-# Authors: João Cruz e Tiago Santos.
-"""Check reproducibility, adversarial examples and the small exact reference."""
+# Authors: João Cruz and Tiago Santos.
 import itertools, random, tempfile, unittest
 from pathlib import Path
 from scripts.run_experiments import make_graph, instances

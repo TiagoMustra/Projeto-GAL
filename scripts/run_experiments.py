@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Authors: João Cruz e Tiago Santos.
-"""Reproducible, paired experiments. Save raw timings and every graph seed as JSON."""
+# Authors: João Cruz and Tiago Santos.
+"""Run the matching experiments."""
 import argparse, hashlib, json, os, platform, random, statistics, subprocess, sys, tempfile
 from pathlib import Path
 from datetime import datetime, timezone
@@ -15,7 +15,7 @@ def make_graph(n, model, parameter, distribution, seed):
         total=n*(n-1)//2
         count=round(parameter*total)
         pairs=set()
-        # Rejection sampling avoids materialising all n(n-1)/2 candidate pairs.
+        # Sample unique vertex pairs.
         while len(pairs)<count:
             u,v=rng.sample(range(n),2)
             pairs.add((min(u,v),max(u,v)))
@@ -39,7 +39,7 @@ def make_graph(n, model, parameter, distribution, seed):
         if distribution=='equal': return 10
         return 1000 if rng.random()<.1 else rng.randint(1,10)
     edges=[(u,v,weight()) for u,v in pairs]
-    rng.shuffle(edges)  # Tie-breaking order is part of the seeded input.
+    rng.shuffle(edges)  # Input order breaks weight ties.
     return edges
 
 
@@ -89,7 +89,7 @@ def main():
             record=dict(spec,edges=len(edges),graph_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),optimum=optimum,algorithms={})
             for algorithm in ALGORITHMS: validate_matching(run_matching(algorithm,path),edges)
             timings={a:[] for a in ALGORITHMS}; answers={}
-            # Alternate execution order to reduce a fixed order effect.
+            # Alternate the execution order.
             for repeat in range(args.repeats):
                 order=ALGORITHMS if (index+repeat)%2==0 else tuple(reversed(ALGORITHMS))
                 for algorithm in order:

@@ -1,4 +1,4 @@
-// Authors: João Cruz e Tiago Santos.
+// Authors: João Cruz and Tiago Santos.
 #include "matching.hpp"
 
 #include <chrono>
@@ -18,7 +18,7 @@ gal::Graph read_graph(const char* path) {
     int vertices = 0;
     int edge_count = 0;
     if (!(input >> vertices >> edge_count) || vertices < 0 || edge_count < 0) {
-        throw std::runtime_error("expected a header with non-negative vertex and edge counts");
+        throw std::runtime_error("invalid graph header");
     }
 
     gal::Graph graph{vertices, {}};
@@ -33,12 +33,12 @@ gal::Graph read_graph(const char* path) {
     }
     input >> std::ws;
     if (!input.eof()) {
-        throw std::runtime_error("unexpected data after the last edge");
+        throw std::runtime_error("extra data after the last edge");
     }
     return graph;
 }
 
-} // namespace
+}
 
 int main(int argc, char* argv[]) {
     if (argc != 3) {
